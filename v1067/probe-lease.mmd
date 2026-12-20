@@ -1,0 +1,9 @@
+flowchart LR
+    A["已登记一次探测<br/>0 ～ 2 分钟"] -->|"租约到期"| B["冷却中<br/>2 ～ 30 分钟"]
+    B -->|"冷却到期"| C["恢复待命<br/>仍需通过预检"]
+    classDef pending fill:#eaf2ff,stroke:#5479b5,color:#183f72,stroke-width:1.5px
+    classDef cool fill:#fff4d9,stroke:#b9822f,color:#624406,stroke-width:1.5px
+    classDef ready fill:#e3f6ed,stroke:#368966,color:#125237,stroke-width:1.5px
+    class A pending
+    class B cool
+    class C ready
