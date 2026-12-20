@@ -215,16 +215,38 @@
       }
     }
 
+    const isRtl = () => {
+      try {
+        if (stripEl.getAttribute?.('dir') === 'rtl') return true;
+        if (win?.getComputedStyle?.(stripEl)?.direction === 'rtl') return true;
+      } catch { }
+      return false;
+    };
+
+    const clampScroll = (val, maxScroll, rtl) => (
+      rtl ? Math.max(-maxScroll, Math.min(0, val)) : Math.max(0, Math.min(maxScroll, val))
+    );
+
     const computeOverflow = () => {
       const sw = Number(stripEl.scrollWidth || 0);
       const cw = Number(stripEl.clientWidth || 0);
       const maxScroll = Math.max(0, sw - cw);
-      if (maxScroll <= 1) return { left: false, right: false, maxScroll: 0 };
+      if (maxScroll <= 1) return { left: false, right: false, maxScroll: 0, rtl: isRtl() };
+      const rtl = isRtl();
       const sl = Math.abs(Number(stripEl.scrollLeft || 0));
+      if (rtl) {
+        return {
+          left: sl < maxScroll - 1,
+          right: sl > 1,
+          maxScroll,
+          rtl: true
+        };
+      }
       return {
         left: sl > 1,
         right: sl < maxScroll - 1,
-        maxScroll
+        maxScroll,
+        rtl: false
       };
     };
 
@@ -272,19 +294,20 @@
     const onScroll = () => update();
     stripEl.addEventListener('scroll', onScroll, { passive: true });
 
-    // Non-Ctrl/Cmd vertical mouse wheel -> horizontal scroll (hands back to page at edges)
+    // Non-Ctrl/Cmd vertical mouse wheel -> horizontal scroll (hands back to page at edges; RTL-aware)
     const onWheel = (e) => {
       if (!e || e.ctrlKey || e.metaKey) return;
-      const { left, right, maxScroll } = computeOverflow();
+      const { left, right, maxScroll, rtl } = computeOverflow();
       if (maxScroll <= 1) return;
       const dx = Number(e.deltaX || 0);
       const dy = Number(e.deltaY || 0);
       if (dy === 0 || Math.abs(dy) < Math.abs(dx)) return;
-      const wantsRight = dy > 0;
-      if ((wantsRight && !right) || (!wantsRight && !left)) return;
+      const stepDelta = rtl ? -dy : dy;
+      const wantsVisualRight = stepDelta > 0;
+      if ((wantsVisualRight && !right) || (!wantsVisualRight && !left)) return;
       e.preventDefault?.();
       e.stopPropagation?.();
-      const next = Math.max(0, Math.min(maxScroll, Number(stripEl.scrollLeft || 0) + dy));
+      const next = clampScroll(Number(stripEl.scrollLeft || 0) + stepDelta, maxScroll, rtl);
       if (typeof stripEl.scrollTo === 'function') {
         try {
           stripEl.scrollTo({ left: next, behavior: 'instant' });
@@ -332,7 +355,8 @@
         addClassSafe(stripEl, 'is-panning');
       }
       if (moved) {
-        stripEl.scrollLeft = Math.max(0, startScrollLeft - dx);
+        const { maxScroll, rtl } = computeOverflow();
+        stripEl.scrollLeft = clampScroll(startScrollLeft - dx, maxScroll, rtl);
         update();
       }
     };

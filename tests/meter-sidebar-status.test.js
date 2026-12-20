@@ -889,6 +889,23 @@ test('7. PR0: shared enhanceHorizontalStrip covers all 8 strips, hides scrollbar
   handle.dispose();
   assert.equal(strip.parentElement, hostBox);
 
+  // RTL (dir="rtl") negative scrollLeft coordinate system: initial overflow is visual LEFT, wheel advances negatively
+  const rtlStrip = doc.createElement('div');
+  rtlStrip.setAttribute('dir', 'rtl');
+  rtlStrip.scrollWidth = 560;
+  rtlStrip.clientWidth = 220;
+  rtlStrip.scrollLeft = 0;
+  hostBox.appendChild(rtlStrip);
+  const rtlHandle = AGHStripNav.enhanceHorizontalStrip(rtlStrip, { showButtons: true });
+  assert.equal(rtlStrip.getAttribute('data-overflow-left'), 'true');
+  assert.equal(rtlStrip.getAttribute('data-overflow-right'), null);
+  let rtlPrevented = false;
+  rtlStrip.dispatchEvent({ type: 'wheel', deltaY: 120, deltaX: 0, ctrlKey: false, metaKey: false, preventDefault() { rtlPrevented = true; }, stopPropagation() {} });
+  assert.equal(rtlPrevented, true);
+  assert.equal(rtlStrip.scrollLeft, -120);
+  assert.equal(rtlStrip.getAttribute('data-overflow-right'), 'true');
+  rtlHandle.dispose();
+
   const checks = [
     ['src/renderer/sidebar-status.js', /\.ag-sb-filter-strip::-webkit-scrollbar\s*\{[^}]*!important/],
     ['src/renderer/sidebar-status.js', /ag-sb-filter-strip scrollbar-none/],
