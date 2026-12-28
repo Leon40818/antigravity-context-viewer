@@ -1887,22 +1887,46 @@ html[data-theme="light"]:not([data-ag-popover-tone="dark"]) .ag-se-alert-title,
       const stackEl = ensureTopAlertStack(docObj);
       const copy = (opts.copy && typeof opts.copy === 'object') ? opts.copy : {};
       const alertKind = String(payload?.kind || 'start_confirmation_timed_out');
+      const stalledCount = Number.isFinite(Number(payload?.stalledCount)) && Number(payload.stalledCount) > 0
+        ? Math.floor(Number(payload.stalledCount))
+        : (Array.isArray(payload?.stalledCascadeIds) && payload.stalledCascadeIds.length > 0 ? payload.stalledCascadeIds.length : 1);
+      const isFleetStalled = alertKind === 'fleet_sessions_stalled'
+        || (alertKind === 'silent_turn_stalled' && (payload?.scope === 'multi_session_fleet' || stalledCount >= 2));
+      const isBackgroundStalled = !isFleetStalled && (
+        alertKind === 'background_session_stalled'
+        || (alertKind === 'silent_turn_stalled' && payload?.scope === 'background_session')
+      );
+      const formatCountCopy = (tmpl) => String(tmpl || '').replace(/\{count\}/g, String(Math.max(2, stalledCount)));
       const regionLabel = String(copy.regionLabel || 'Language server health alert');
       const titleText = String(
         alertKind === 'ls_rpc_unresponsive'
           ? (copy.titleRpcUnresponsive || copy.title || 'Language server is unresponsive')
-          : (alertKind === 'silent_turn_stalled'
-            ? (copy.titleSilentStalled || copy.title || 'Current chat appears stalled')
-            : (copy.title || 'Language server startup channel is unresponsive'))
+          : (alertKind === 'trajectory_load_stalled'
+            ? (copy.titleTrajectoryLoadStalled || copy.title || 'Chat history failed to load (language server stalled)')
+            : (isFleetStalled
+              ? formatCountCopy(copy.titleFleetStalled || 'Multiple chats appear stalled ({count})')
+              : (isBackgroundStalled
+                ? (copy.titleBackgroundStalled || 'A background chat appears stalled')
+                : (alertKind === 'executor_input_stalled'
+                  ? (copy.titleExecutorStalled || copy.title || 'Chat executor is not processing input')
+                  : (alertKind === 'silent_turn_stalled'
+                    ? (copy.titleSilentStalled || copy.title || 'Current chat appears stalled')
+                    : (copy.title || 'Language server startup channel is unresponsive'))))))
       );
       const descText = String(
         alertKind === 'executor_input_stalled'
           ? (copy.descExecutorStalled || 'Executor did not process the previous input; this chat may be stalled. Click to hot-restart the language server without closing the app.')
           : (alertKind === 'ls_rpc_unresponsive'
             ? (copy.descRpcUnresponsive || 'Language server did not respond to consecutive health probes. Click to hot-restart the language server without closing the app.')
-            : (alertKind === 'silent_turn_stalled'
-              ? (copy.descSilentStalled || 'The current turn has made no progress with no active command running. Click to hot-restart the language server without closing the app.')
-              : (copy.descStartTimeout || 'New chat or subagent startup timed out. Auto-restart was skipped to protect active chats; click to hot-restart the language server without closing the app.')))
+            : (alertKind === 'trajectory_load_stalled'
+              ? (copy.descTrajectoryLoadStalled || 'Opening this conversation timed out while the language server trajectory loader is unresponsive. Click to hot-restart the language server without closing the app; drafts and pending sends are protected.')
+              : (isFleetStalled
+                ? formatCountCopy(copy.descFleetStalled || '{count} running chats have made no progress and may be deadlocked in the language server. Click to hot-restart the language server without closing the app.')
+                : (isBackgroundStalled
+                  ? (copy.descBackgroundStalled || 'A background chat has made no progress with no active child command running and may be silently stalled. Click to hot-restart the language server without closing the app.')
+                  : (alertKind === 'silent_turn_stalled'
+                    ? (copy.descSilentStalled || 'The current turn has made no progress with no active command running. Click to hot-restart the language server without closing the app.')
+                    : (copy.descStartTimeout || 'New chat or subagent startup timed out. Auto-restart was skipped to protect active chats; click to hot-restart the language server without closing the app.'))))))
       );
       const restartLabel = String(copy.btnRestart || 'Hot Restart Server');
       const restartingLabel = String(copy.restarting || 'Restarting...');
@@ -1969,7 +1993,12 @@ html[data-theme="light"]:not([data-ag-popover-tone="dark"]) .ag-se-alert-title,
 
         dismissBtn.addEventListener('click', (ev) => {
           ev?.stopPropagation?.();
+          const onDismissFn = alertEl._agLsOnDismiss;
+          const lastPayload = alertEl._agLsLastPayload;
           dismissLsHealthAlertBanner(docObj);
+          if (typeof onDismissFn === 'function') {
+            try { onDismissFn(lastPayload); } catch { }
+          }
         });
         restartBtn.addEventListener('click', async (ev) => {
           ev?.stopPropagation?.();
@@ -2018,6 +2047,8 @@ html[data-theme="light"]:not([data-ag-popover-tone="dark"]) .ag-se-alert-title,
       if (dismissBtn) dismissBtn.textContent = dismissLabel;
 
       alertEl._agLsOnRestart = typeof opts.onRestart === 'function' ? opts.onRestart : null;
+      alertEl._agLsOnDismiss = typeof opts.onDismiss === 'function' ? opts.onDismiss : null;
+      alertEl._agLsLastPayload = payload;
       alertEl._agLsRestartLabel = restartLabel;
       alertEl._agLsRestartingLabel = restartingLabel;
       alertEl._agLsRestartOkText = String(copy.restartOk || 'Language server restarted. Retry sending or start a new chat.');

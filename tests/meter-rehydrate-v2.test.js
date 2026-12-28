@@ -2311,3 +2311,124 @@ test('V2-20 (Subagent & Swarm Multimodal Stop Guard): per-delegated-turn msg anc
     fs.rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   }
 });
+
+test('V2-21 (EGM P1-7 Native Upgrade Hardening): Windows unsafe configDir disables native cleanly, failedNativeSha256 stops probe-fallback loops until binary updates, and missing native binary copy self-heals', () => {
+  const nativeBin = require('../lib/native-bin');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-rh-v2-p17-'));
+  try {
+    const stateDir = path.join(tmpRoot, 'state');
+    const configDir = path.join(tmpRoot, 'gemini-config');
+    fs.mkdirSync(stateDir, { recursive: true });
+    fs.mkdirSync(configDir, { recursive: true });
+
+    const bundledContent = fs.readFileSync(REHYDRATE_PY);
+    const bundledSha = nativeBin.normalizedPySha256(bundledContent);
+    const fakeBinA = path.join(tmpRoot, 'acv-native-vA.exe');
+    const fakeBinB = path.join(tmpRoot, 'acv-native-vB.exe');
+    fs.writeFileSync(fakeBinA, Buffer.from('FAKE_NATIVE_BIN_A_CONTENT'));
+    fs.writeFileSync(fakeBinB, Buffer.from('FAKE_NATIVE_BIN_B_CONTENT_UPGRADED'));
+    const shaA = crypto.createHash('sha256').update(fs.readFileSync(fakeBinA)).digest('hex');
+
+    const withPy = () => ({ ok: true, command: 'python', executable: 'python', version: '3.12' });
+    const makeNativeProbe = (binPath) => () => ({
+      ok: true,
+      path: binPath,
+      info: {
+        name: 'acv-native',
+        protocol: nativeBin.NATIVE_PROTOCOL,
+        engineVersion: '2.0.0',
+        productVersion: '1.2.19',
+        capabilities: [nativeBin.CAP_REHYDRATE],
+        parityPins: { [rehydrate.SCRIPT_FILENAME]: bundledSha }
+      }
+    });
+
+    const unsafeStatus = rehydrate.getRehydrateStatus({
+      platform: 'win32',
+      configDir: path.join(tmpRoot, 'bad%dir!win'),
+      stateDir,
+      _pythonProbe: withPy,
+      _nativeProbe: makeNativeProbe(fakeBinA)
+    });
+    assert.equal(unsafeStatus.nativeReady, false);
+    assert.equal(unsafeStatus.nativeDisabledReason, 'unsafe_config_dir');
+
+    let probeCalls = 0;
+    const failProbe = () => {
+      probeCalls += 1;
+      return { ok: false, reason: 'av_blocked' };
+    };
+    const applyFallback = rehydrate.applyRehydrate({
+      configDir,
+      stateDir,
+      _pythonProbe: withPy,
+      _nativeProbe: makeNativeProbe(fakeBinA),
+      _probeDeployedNative: failProbe
+    });
+    assert.equal(applyFallback.ok, true);
+    assert.equal(applyFallback.status.runtime, 'python');
+    assert.equal(probeCalls, 1);
+
+    const cfgAfterFail = modulesCfg.loadModulesConfig({ stateDir, bypassCache: true });
+    assert.equal(cfgAfterFail.modules?.rehydrate?.failedNativeSha256, shaA);
+
+    const upgSkipSameBin = rehydrate.syncManagedRehydrateUpgrade({
+      configDir,
+      stateDir,
+      _pythonProbe: withPy,
+      _nativeProbe: makeNativeProbe(fakeBinA),
+      _probeDeployedNative: failProbe
+    });
+    assert.equal(upgSkipSameBin.ok, true);
+    assert.equal(upgSkipSameBin.upgraded, false);
+    assert.equal(probeCalls, 1, 'same failedNativeSha256 must NOT trigger repeated probe/fallback loop');
+
+    let okProbeCalls = 0;
+    const okProbe = () => {
+      okProbeCalls += 1;
+      return { ok: true, info: { engineVersion: '2.0.1' } };
+    };
+    const upgNewBin = rehydrate.syncManagedRehydrateUpgrade({
+      configDir,
+      stateDir,
+      _pythonProbe: withPy,
+      _nativeProbe: makeNativeProbe(fakeBinB),
+      _probeDeployedNative: okProbe
+    });
+    assert.equal(upgNewBin.ok, true);
+    assert.equal(upgNewBin.upgraded, true);
+    assert.equal(upgNewBin.status.runtime, 'native');
+    assert.equal(upgNewBin.status.nativeBinaryOk, true);
+    assert.equal(okProbeCalls, 1);
+    const cfgAfterOk = modulesCfg.loadModulesConfig({ stateDir, bypassCache: true });
+    assert.equal(cfgAfterOk.modules?.rehydrate?.failedNativeSha256, null);
+
+    const deployedBin = upgNewBin.status.nativeBinaryPath;
+    assert.ok(deployedBin && fs.existsSync(deployedBin));
+    fs.unlinkSync(deployedBin);
+    const brokenStatus = rehydrate.getRehydrateStatus({
+      configDir,
+      stateDir,
+      _pythonProbe: withPy,
+      _nativeProbe: makeNativeProbe(fakeBinB)
+    });
+    assert.equal(brokenStatus.runtime, 'native');
+    assert.equal(brokenStatus.nativeBinaryOk, false);
+    assert.equal(brokenStatus.status, 'broken');
+
+    const healRes = rehydrate.syncManagedRehydrateUpgrade({
+      configDir,
+      stateDir,
+      _pythonProbe: withPy,
+      _nativeProbe: makeNativeProbe(fakeBinB),
+      _probeDeployedNative: okProbe
+    });
+    assert.equal(healRes.ok, true);
+    assert.equal(healRes.status.runtime, 'native');
+    assert.equal(healRes.status.nativeBinaryOk, true);
+    assert.equal(healRes.status.status, 'enabled');
+    assert.ok(fs.existsSync(deployedBin), 'self-heal must restore missing deployed native binary copy');
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+  }
+});

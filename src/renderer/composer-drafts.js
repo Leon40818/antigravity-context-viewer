@@ -6842,16 +6842,32 @@
     function onLsRestartBefore() {
       if (disposed || !started) return;
       try {
+        const seenScopes = new Set();
+        const editors = [];
         const liveEd = activeEditor && activeEditor.isConnected !== false
           ? activeEditor
           : findMainComposerEditor(doc, { window: win });
-        const liveScope = liveEd ? resolveCurrentScopeKey(liveEd) : getLiveScopeKey();
-        const liveText = liveEd ? readEditorText(liveEd) : '';
-        if (liveScope && (liveText.trim() || (liveEd && hasNativeFiles(liveEd)))) {
-          stagePendingSendToVault(liveScope, liveText, {
-            hasFiles: Boolean(liveEd && hasNativeFiles(liveEd)),
-            needsReconcile: true
-          });
+        if (liveEd) editors.push(liveEd);
+        try {
+          const allEds = doc?.querySelectorAll?.('.surface-composer [data-lexical-editor="true"], .surface-composer [contenteditable="true"], .surface-composer textarea') || [];
+          for (const ed of allEds) {
+            if (ed && ed.isConnected !== false && !ed.closest?.('#ag-context-meter') && !editors.includes(ed)) {
+              editors.push(ed);
+            }
+          }
+        } catch { }
+        for (const ed of editors) {
+          const scope = resolveCurrentScopeKey(ed) || (ed === liveEd ? getLiveScopeKey() : '');
+          if (!scope || seenScopes.has(scope)) continue;
+          seenScopes.add(scope);
+          const txt = readEditorText(ed);
+          const hasFiles = Boolean(hasNativeFiles(ed));
+          if (txt.trim() || hasFiles) {
+            stagePendingSendToVault(scope, txt, {
+              hasFiles,
+              needsReconcile: true
+            });
+          }
         }
       } catch { }
       const vault = readPendingSendVault();
@@ -6865,9 +6881,27 @@
       if (changed) writePendingSendVault(vault);
     }
 
+    let lsReconcileRetryTimer = null;
     function onLsRestartComplete() {
       if (disposed || !started || !enabled) return;
-      void reconcilePendingSendVault({ onlyNeedsReconcile: false }).catch(() => { });
+      if (lsReconcileRetryTimer) {
+        clearTimeout(lsReconcileRetryTimer);
+        lsReconcileRetryTimer = null;
+      }
+      const attemptDelays = [2000, 5000];
+      const runWithRetry = async (attemptIdx = 0) => {
+        if (disposed || !started || !enabled) return;
+        try {
+          const summary = await reconcilePendingSendVault({ onlyNeedsReconcile: false });
+          if (summary && Array.isArray(summary.unknown) && summary.unknown.length > 0 && attemptIdx < attemptDelays.length) {
+            lsReconcileRetryTimer = setTimeout(() => {
+              lsReconcileRetryTimer = null;
+              void runWithRetry(attemptIdx + 1);
+            }, attemptDelays[attemptIdx]);
+          }
+        } catch { }
+      };
+      void runWithRetry(0);
     }
     function syncExternalDraftsEventListener(shouldListen) {
       if (shouldListen === listeningExternalDraftsEvent) return;
@@ -7136,6 +7170,10 @@
             deleteRemoteVaultQuietly(vk);
           }
         });
+      }
+      if (lsReconcileRetryTimer) {
+        clearTimeout(lsReconcileRetryTimer);
+        lsReconcileRetryTimer = null;
       }
       cancelDebounceTimer();
       cancelPendingSendTimer();

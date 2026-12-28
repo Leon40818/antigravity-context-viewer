@@ -633,11 +633,18 @@
         return {
           format: 'ws_lcc_json',
           procedure: parsed.procedure,
+          streamId: parsed.streamId !== undefined ? String(parsed.streamId) : '',
+          frameType: 'start',
           envelope: parsed,
           payload: parsed.payload
         };
       }
-      return { format: 'json_string', payload: parsed };
+      return {
+        format: 'json_string',
+        ...(parsed && typeof parsed === 'object' && parsed.streamId !== undefined ? { streamId: String(parsed.streamId) } : {}),
+        ...(parsed && typeof parsed === 'object' && typeof parsed.type === 'string' ? { frameType: parsed.type.trim().toLowerCase() } : {}),
+        payload: parsed
+      };
     }
 
     const raw = toUint8Array(body);

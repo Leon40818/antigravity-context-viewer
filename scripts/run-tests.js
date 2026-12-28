@@ -598,6 +598,7 @@ const TEST_FILES = [
   'tests/meter-w70-pr604-pr605-rehome-safety.test.js',
   'tests/meter-ls-watchdog-sidebar-rpc-ledger-lock.test.js',
   'tests/meter-ls-watchdog-hardening.test.js',
+  'tests/meter-ls-watchdog-overhaul.test.js',
   'tests/meter-w71-pr607-watchdog-vault-safety.test.js',
   'tests/meter-hardening-ledger-security.test.js',
   'tests/meter-hardening-safe-delete-e2e.test.js',

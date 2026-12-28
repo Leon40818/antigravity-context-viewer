@@ -56,6 +56,7 @@ const IDE_EXCLUDED_RENDERER_MODULES = new Set([
   'command-palette-and-nav.js',
   'config-backup-sync-ui.js',
   'request-replay-drawer.js',
+  'ls-watchdog.js',
   'session-error-recovery.js'
 ]);
 
@@ -760,6 +761,7 @@ function buildRenderer(options = {}) {
   const sessionStorageUi = readOptionalRendererModule('session-storage-ui.js');
   const commandPaletteAndNav = readOptionalRendererModule('command-palette-and-nav.js');
   const configBackupSyncUi = readOptionalRendererModule('config-backup-sync-ui.js');
+  const lsWatchdog = readOptionalRendererModule('ls-watchdog.js');
   const sessionErrorRecovery = readOptionalRendererModule('session-error-recovery.js');
   const pluginGate = readOptionalRendererModule('plugin-gate.js');
   let externalModelsUi = readOptionalRendererModule('external-models-ui.js');
@@ -840,7 +842,7 @@ function buildRenderer(options = {}) {
     .replace('  /* @INSERT_SIDEBAR_STATUS_MODULE */', () => sidebarStatus)
     .replace('  /* @INSERT_SIDEBAR_RECENT_MODULE */', () => sidebarRecent)
     .replace('  /* @INSERT_CODE_BLOCK_COLLAPSE_MODULE */', () => codeBlockCollapse)
-    .replace('  /* @INSERT_WORK_STEPS_TRANSLATOR_MODULE */', () => [workStepsTranslator, sessionBatchManager, sessionRehomeUi, sessionStorageUi, commandPaletteAndNav, sessionErrorRecovery].filter(Boolean).join('\n\n'))
+    .replace('  /* @INSERT_WORK_STEPS_TRANSLATOR_MODULE */', () => [workStepsTranslator, sessionBatchManager, sessionRehomeUi, sessionStorageUi, commandPaletteAndNav, lsWatchdog, sessionErrorRecovery].filter(Boolean).join('\n\n'))
     .replace('  /* @INSERT_TREND_PULSE_MODULE */', () => trendPulse)
     .replace('  /* @INSERT_CTX_BREAKDOWN_MODULE */', () => ctxBreakdown)
     .replace('  /* @INSERT_CONTEXT_INSPECTOR_MODULE */', () => contextInspector)
