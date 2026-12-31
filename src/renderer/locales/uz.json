@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "Ishlayotgan AI chatlari yoki fondagi subagentlarni UZMAYDI; chat tarixi, qoralamalar va ish maydoni fayllari o‘zgarmaydi.",
   "contextMenuHub.rescueSidePanelsApply": "Tozalashni tasdiqlash",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Qotib qolishdan qutqarish: Til serverini tezkor qayta ishga tushirish",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Qotib qolishdan qutqarish: Faqat yon panel xotirasini tozalash"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Qotib qolishdan qutqarish: Faqat yon panel xotirasini tozalash",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Yon panelda \"Loyiha papkalari\" bo‘limini ko‘rsatish",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Asosiy ro‘yxat ostida loyihalar va maxsus virtual papkalarni sudrab joylashtirish bilan ko‘rsatadi; o‘chirilganda DOM yoki tinglovchi yuklamasi nolga teng (saqlangan papkalar diskda saqlanadi)"
 }

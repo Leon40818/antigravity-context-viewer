@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "চলমান AI চ্যাট বা ব্যাকগ্রাউন্ড সাব-এজেন্ট থামায় না; ইতিহাস, খসড়া ও ওয়ার্কস্পেস ফাইল অক্ষত থাকে।",
   "contextMenuHub.rescueSidePanelsApply": "প্যানেল রিসেট নিশ্চিত করুন",
   "cmdPalette.cmd_rescue_hot_restart_ls": "আটকে যাওয়া উদ্ধার: ভাষা সার্ভার হট-রিস্টার্ট",
-  "cmdPalette.cmd_rescue_reset_side_panels": "আটকে যাওয়া উদ্ধার: শুধু সাইড প্যানেল মেমরি রিসেট"
+  "cmdPalette.cmd_rescue_reset_side_panels": "আটকে যাওয়া উদ্ধার: শুধু সাইড প্যানেল মেমরি রিসেট",
+  "settingsExtra.sidebarFoldersEnabledTitle": "সাইডবারে \"প্রজেক্ট ফোল্ডার\" বিভাগ দেখান",
+  "settingsExtra.sidebarFoldersEnabledDesc": "মূল সাইডবার তালিকার নিচে প্রজেক্ট ও কাস্টম ভার্চুয়াল ফোল্ডার দেখান এবং ড্র্যাগ করে সাজান; বন্ধ থাকলে কোনো DOM বা লিসেনার ওভারহেড থাকে না (সংরক্ষিত ফোল্ডার ডিস্কে নিরাপদ থাকে)"
 }

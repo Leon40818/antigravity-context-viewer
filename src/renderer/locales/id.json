@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "TIDAK memutus chat AI atau sub-agen latar belakang yang berjalan; riwayat, draf, dan file workspace tetap utuh.",
   "contextMenuHub.rescueSidePanelsApply": "Konfirmasi Reset Panel",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Penyelamatan Macet: Restart panas server bahasa",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Penyelamatan Macet: Reset memori panel samping saja"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Penyelamatan Macet: Reset memori panel samping saja",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Tampilkan bagian \"Folder Proyek\" di bilah samping",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Menampilkan proyek ruang kerja dan folder virtual khusus di bawah daftar asli dengan seret-dan-lepas; nol beban DOM atau listener saat dimatikan (folder tersimpan tetap aman di disk)"
 }

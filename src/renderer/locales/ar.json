@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "لا يقاطع محادثات الذكاء الاصطناعي الجارية ولا الوكلاء الفرعيين؛ يبقى السجل والمسودات وملفات مساحة العمل سليمة.",
   "contextMenuHub.rescueSidePanelsApply": "تأكيد إعادة ضبط الألواح",
   "cmdPalette.cmd_rescue_hot_restart_ls": "إنقاذ التجمّد: إعادة تشغيل خادم اللغة فورًا",
-  "cmdPalette.cmd_rescue_reset_side_panels": "إنقاذ التجمّد: إعادة ضبط ذاكرة الألواح الجانبية فقط"
+  "cmdPalette.cmd_rescue_reset_side_panels": "إنقاذ التجمّد: إعادة ضبط ذاكرة الألواح الجانبية فقط",
+  "settingsExtra.sidebarFoldersEnabledTitle": "إظهار قسم «مجلدات المشاريع» في الشريط الجانبي",
+  "settingsExtra.sidebarFoldersEnabledDesc": "عرض مجلدات المشاريع والمجلدات الافتراضية المخصصة أسفل القائمة الأصلية مع السحب والإفلات؛ بلا أي حمل DOM أو مستمعين عند الإيقاف (تبقى المجلدات المحفوظة بأمان على القرص)"
 }

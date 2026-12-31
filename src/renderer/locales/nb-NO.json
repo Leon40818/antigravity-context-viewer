@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "Avbryter IKKE kjørende AI-chatter eller underagenter; chathistorikk, utkast og arbeidsområdefiler forblir urørt.",
   "contextMenuHub.rescueSidePanelsApply": "Bekreft panelreset",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Heng-redning: Varm-omstart språkserver",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Heng-redning: Tilbakestill kun sidepanelminne"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Heng-redning: Tilbakestill kun sidepanelminne",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Vis «Prosjektmapper»-seksjonen i sidepanelet",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Viser arbeidsområdeprosjekter og egendefinerte virtuelle mapper under den innebygde listen med dra-og-slipp; null DOM- eller lytterbelastning når avslått (lagrede mapper beholdes på disk)"
 }

@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "ไม่ขัดจังหวะแชต AI หรือเอเจนต์ย่อยพื้นหลังที่กำลังทำงาน ประวัติแชต ร่างข้อความ และไฟล์งานยังคงเดิม",
   "contextMenuHub.rescueSidePanelsApply": "ยืนยันล้างแผงด้านข้าง",
   "cmdPalette.cmd_rescue_hot_restart_ls": "กู้คืนอาการค้าง: รีสตาร์ทเซิร์ฟเวอร์ภาษาแบบด่วน",
-  "cmdPalette.cmd_rescue_reset_side_panels": "กู้คืนอาการค้าง: ล้างเฉพาะหน่วยความจำแผงด้านข้าง"
+  "cmdPalette.cmd_rescue_reset_side_panels": "กู้คืนอาการค้าง: ล้างเฉพาะหน่วยความจำแผงด้านข้าง",
+  "settingsExtra.sidebarFoldersEnabledTitle": "แสดงส่วน \"โฟลเดอร์โปรเจกต์\" ในแถบด้านข้าง",
+  "settingsExtra.sidebarFoldersEnabledDesc": "แสดงโปรเจกต์และโฟลเดอร์เสมือนที่กำหนดเองด้านล่างรายการหลักพร้อมการลากจัดหมวดหมู่ ไม่มีภาระ DOM หรือตัวดักฟังเมื่อปิดใช้งาน (โฟลเดอร์ที่บันทึกไว้ยังปลอดภัยในดิสก์)"
 }

@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "चल रही AI चैट या बैकग्राउंड सब-एजेंट को नहीं रोकता; चैट इतिहास, ड्राफ़्ट और वर्कस्पेस फ़ाइलें सुरक्षित रहती हैं।",
   "contextMenuHub.rescueSidePanelsApply": "पैनल रीसेट की पुष्टि करें",
   "cmdPalette.cmd_rescue_hot_restart_ls": "अटकाव बचाव: भाषा सर्वर हॉट-रीस्टार्ट",
-  "cmdPalette.cmd_rescue_reset_side_panels": "अटकाव बचाव: केवल साइड पैनल मेमोरी रीसेट करें"
+  "cmdPalette.cmd_rescue_reset_side_panels": "अटकाव बचाव: केवल साइड पैनल मेमोरी रीसेट करें",
+  "settingsExtra.sidebarFoldersEnabledTitle": "साइडबार में \"प्रोजेक्ट फ़ोल्डर\" अनुभाग दिखाएं",
+  "settingsExtra.sidebarFoldersEnabledDesc": "मूल साइडबार सूची के नीचे प्रोजेक्ट और कस्टम वर्चुअल फ़ोल्डर दिखाएं और ड्रैग करके व्यवस्थित करें; बंद होने पर शून्य DOM या लिसनर ओवरहेड (सहेजे गए फ़ोल्डर डिस्क पर सुरक्षित रहते हैं)"
 }

@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "NON interrompe chat IA o subagenti in esecuzione; cronologia, bozze e file del workspace restano intatti.",
   "contextMenuHub.rescueSidePanelsApply": "Conferma ripristino",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Soccorso blocchi: Riavvia a caldo il language server",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Soccorso blocchi: Ripristina solo memoria pannelli laterali"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Soccorso blocchi: Ripristina solo memoria pannelli laterali",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Mostra la sezione «Cartelle progetto» nella barra laterale",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Mostra i progetti e le cartelle virtuali personalizzate sotto l’elenco nativo con trascinamento; zero overhead DOM o listener quando disattivato (le cartelle salvate restano al sicuro sul disco)"
 }

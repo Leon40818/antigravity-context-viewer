@@ -851,3 +851,167 @@ test('sandbox guards reject out-of-temp overrides, path traversal project ids, a
     tmp.cleanup();
   }
 });
+
+test('EGM data safety: shared-to-isolated-to-shared preserves shared folders, respects deleted tombstones, backs up and restores corrupt store, and prunes/remaps safely', async () => {
+  const tmp = makeTempEnv();
+  try {
+    fs.writeFileSync(
+      path.join(tmp.projectsDir, 'proj-1.json'),
+      JSON.stringify({ id: 'proj-1', name: 'Proj One', projectResources: {} }),
+      'utf8'
+    );
+    const optsA = {
+      stateDir: tmp.stateDir,
+      projectsConfigDir: tmp.projectsDir,
+      env: tmp.env,
+      profileKey: 'desktop',
+      backendAccountScopeKey: 'acct-a'
+    };
+
+    const seedIsoA = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'save_state', shareAcrossAccounts: false },
+      optsA
+    );
+    assert.equal(seedIsoA.ok, true);
+    const fldIso = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'upsert_custom_folder', name: 'Iso Folder', color: 'blue' },
+      optsA
+    );
+    assert.equal(fldIso.ok, true);
+
+    const toShared = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'save_state', shareAcrossAccounts: true },
+      optsA
+    );
+    assert.equal(toShared.ok, true);
+    const fldSharedKeep = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'upsert_custom_folder', name: 'Shared Keep', color: 'green' },
+      optsA
+    );
+    const fldSharedDrop = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'upsert_custom_folder', name: 'Shared Drop', color: 'rose' },
+      optsA
+    );
+    assert.equal(fldSharedKeep.ok, true);
+    assert.equal(fldSharedDrop.ok, true);
+
+    const delDrop = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'delete_custom_folder', id: fldSharedDrop.folder.id },
+      optsA
+    );
+    assert.equal(delDrop.ok, true);
+
+    const backToIso = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'save_state', shareAcrossAccounts: false },
+      optsA
+    );
+    assert.equal(backToIso.ok, true);
+    const backToShared = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'save_state', shareAcrossAccounts: true },
+      optsA
+    );
+    assert.equal(backToShared.ok, true);
+    const finalIds = backToShared.state.customFolders.map((f) => f.id);
+    assert.equal(finalIds.includes(fldSharedKeep.folder.id), true, 'shared folder must survive true -> false -> true');
+    assert.equal(finalIds.includes(fldIso.folder.id), true, 'isolated folder must be preserved in union');
+    assert.equal(finalIds.includes(fldSharedDrop.folder.id), false, 'deleted folder tombstone must prevent zombie resurrection');
+
+    await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'assign_session', cascadeId: 'sess-unfile-001', folderId: 'outside-of-project' },
+      optsA
+    );
+    await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'assign_session', cascadeId: 'sess-virt-002', folderId: fldSharedKeep.folder.id },
+      optsA
+    );
+
+    const remapUnfile = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'remap_session', oldSessionId: 'sess-unfile-001', newSessionId: 'sess-rehomed-001', virtualOnly: true, keepOld: true },
+      optsA
+    );
+    assert.equal(remapUnfile.ok, true);
+    assert.equal(remapUnfile.remapped, false);
+    assert.equal(Object.hasOwn(remapUnfile.state.sessionFolderOverrides, 'sess-rehomed-001'), false);
+
+    const remapVirt = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'remap_session', oldSessionId: 'sess-virt-002', newSessionId: 'sess-rehomed-002', virtualOnly: true, keepOld: true },
+      optsA
+    );
+    assert.equal(remapVirt.ok, true);
+    assert.equal(remapVirt.remapped, true);
+    assert.equal(remapVirt.state.sessionFolderOverrides['sess-rehomed-002'], fldSharedKeep.folder.id);
+
+    const pruned = await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'prune_sessions', sessionIds: ['sess-unfile-001', 'sess-virt-002'] },
+      optsA
+    );
+    assert.equal(pruned.ok, true);
+    assert.equal(pruned.prunedCount, 2);
+    assert.equal(Object.hasOwn(pruned.state.sessionFolderOverrides, 'sess-unfile-001'), false);
+    assert.equal(Object.hasOwn(pruned.state.sessionFolderOverrides, 'sess-virt-002'), false);
+
+    const storePath = foldersBackend.resolveFoldersFilePath(optsA);
+    const bakPath = foldersBackend.resolveFoldersBackupPath(storePath);
+    assert.equal(fs.existsSync(bakPath), true, 'rolling .bak snapshot must exist after writes');
+
+    fs.writeFileSync(storePath, '{corrupt json', 'utf8');
+    const corruptLoad = await foldersBackend.dispatchSidebarFoldersAction({ action: 'load' }, optsA);
+    assert.equal(corruptLoad.ok, false);
+    assert.equal(corruptLoad.code, 'ERR_FOLDERS_CORRUPT_FILE');
+    assert.equal(corruptLoad.backupAvailable, true);
+    assert.equal(fs.readFileSync(storePath, 'utf8'), '{corrupt json');
+
+    const restored = await foldersBackend.dispatchSidebarFoldersAction({ action: 'restore_from_backup' }, optsA);
+    assert.equal(restored.ok, true);
+    assert.equal(restored.restoredFromBackup, true);
+    assert.equal(restored.state.customFolders.some((f) => f.id === fldSharedKeep.folder.id), true);
+  } finally {
+    tmp.cleanup();
+  }
+});
+
+test('EGM opt-in toggle & pinned immunity: sidebarFoldersEnabled defaults off even if collapsed, auto-enables for real folder data, and never hides pinned rows or binds passive-false wheel', async () => {
+  const tmp = makeTempEnv();
+  const collector = require(path.resolve(__dirname, '..', 'lib', 'meter-collector.js'));
+  try {
+    const emptySettings = collector.getPluginSettings({ targetDir: tmp.stateDir, stateDir: tmp.stateDir });
+    assert.equal(emptySettings.sidebarFoldersEnabled, false);
+    assert.equal(emptySettings.sidebarFoldersEnabledExplicit, false);
+
+    const opts = { stateDir: tmp.stateDir, projectsConfigDir: tmp.projectsDir, env: tmp.env, profileKey: 'desktop' };
+    await foldersBackend.dispatchSidebarFoldersAction({ action: 'save_state', sectionCollapsed: true }, opts);
+    assert.equal(foldersBackend.hasUserConfiguredSidebarFoldersData({ stateDir: tmp.stateDir }), false);
+    const collapsedOnlySettings = collector.getPluginSettings({ targetDir: tmp.stateDir, stateDir: tmp.stateDir });
+    assert.equal(collapsedOnlySettings.sidebarFoldersEnabled, false);
+
+    await foldersBackend.dispatchSidebarFoldersAction(
+      { action: 'upsert_custom_folder', name: 'My Real Group', color: 'cyan' },
+      opts
+    );
+    assert.equal(foldersBackend.hasUserConfiguredSidebarFoldersData({ stateDir: tmp.stateDir }), true);
+    const migratedSettings = collector.getPluginSettings({ targetDir: tmp.stateDir, stateDir: tmp.stateDir });
+    assert.equal(migratedSettings.sidebarFoldersEnabled, true);
+
+    collector.savePluginSettings({ sidebarFoldersEnabled: false }, tmp.stateDir);
+    const explicitOff = collector.getPluginSettings({ targetDir: tmp.stateDir, stateDir: tmp.stateDir });
+    assert.equal(explicitOff.sidebarFoldersEnabled, false);
+    assert.equal(explicitOff.sidebarFoldersEnabledExplicit, true);
+
+    const grouped = foldersUi.groupConversationsForFolders({
+      summaries: {
+        'pinned-chat-1': { id: 'pinned-chat-1', projectId: 'proj-a', annotations: { title: 'Pinned', pinned: true } },
+        'normal-chat-2': { id: 'normal-chat-2', projectId: 'proj-a', annotations: { title: 'Normal', pinned: false } }
+      },
+      projects: [{ id: 'proj-a', name: 'Proj A', isOutsideOfProject: false, isCliProject: false, rehomeEligible: true }],
+      folderState: { customFolders: [], sessionFolderOverrides: {}, pinnedFolderIds: [] }
+    });
+    assert.equal(grouped.filedSessionIds.has('pinned-chat-1'), false, 'pinned conversations must never be added to filedSessionIds');
+    assert.equal(grouped.filedSessionIds.has('normal-chat-2'), true);
+
+    const sfSrc = fs.readFileSync(path.resolve(__dirname, '..', 'src', 'renderer', 'sidebar-folders.js'), 'utf8');
+    assert.equal(/addEventListener\?\.\(\s*['"]wheel['"]/.test(sfSrc), false, 'sidebar-folders must not register passive:false document wheel listeners');
+    assert.equal(/overscroll-behavior-y:\s*auto\s*!important/.test(sfSrc), false, 'sidebar-folders must not override native sidebar overscroll-behavior');
+  } finally {
+    tmp.cleanup();
+  }
+});

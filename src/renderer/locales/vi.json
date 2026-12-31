@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "KHÔNG ngắt các phiên chat AI hay tác tử con đang chạy; lịch sử chat, bản nháp và tệp không gian làm việc giữ nguyên.",
   "contextMenuHub.rescueSidePanelsApply": "Xác nhận đặt lại thanh bên",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Cứu hộ treo: Khởi động nóng máy chủ ngôn ngữ",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Cứu hộ treo: Chỉ xóa bộ nhớ thanh bên"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Cứu hộ treo: Chỉ xóa bộ nhớ thanh bên",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Hiển thị mục \"Thư mục dự án\" ở thanh bên",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Hiển thị dự án và thư mục ảo tùy chỉnh bên dưới danh sách gốc kèm kéo thả phân loại; tắt đi sẽ giải phóng hoàn toàn DOM và bộ lắng nghe (thư mục đã lưu vẫn an toàn trên đĩa)"
 }

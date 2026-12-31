@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "NÃO interrompe chats de IA nem subagentes em segundo plano; histórico, rascunhos e arquivos do workspace permanecem intactos.",
   "contextMenuHub.rescueSidePanelsApply": "Confirmar redefinição",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Resgate de travamento: Reiniciar servidor de linguagem a quente",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Resgate de travamento: Redefinir apenas memória dos painéis laterais"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Resgate de travamento: Redefinir apenas memória dos painéis laterais",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Mostrar seção \"Pastas de projetos\" na barra lateral",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Exibe projetos do espaço de trabalho e pastas virtuais personalizadas abaixo da lista nativa com arrastar e soltar; zero sobrecarga de DOM ou listeners quando desativado (pastas salvas permanecem no disco)"
 }

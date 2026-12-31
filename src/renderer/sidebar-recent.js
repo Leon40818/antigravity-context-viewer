@@ -6249,7 +6249,7 @@
       return false;
     };
     let cur = base;
-    for (let d = 0; d < 4 && cur; d += 1, cur = cur.return) {
+    for (let d = 0; d < 8 && cur; d += 1, cur = cur.return) {
       if (matchesKey(cur)) return true;
     }
     if (base.child && matchesKey(base.child)) return true;
@@ -6455,15 +6455,35 @@
       .map((item) => ({ item, idx: Number.parseInt(String(item.getAttribute?.('data-index') ?? ''), 10) }))
       .filter((entry) => Number.isInteger(entry.idx) && entry.idx > pinnedIdx)
       .sort((a, b) => a.idx - b.idx);
+    let lastPinnedRowIdx = pinnedIdx;
+    let sawFolderOrUnpinned = false;
     for (let i = 0; i < sortedAfterPinned.length; i += 1) {
       const { item, idx } = sortedAfterPinned[i];
-      if (!looksLikeHostSpacerItem(item)) continue;
+      if (
+        item.matches?.(`${MAIN_HEADER_SELECTOR}, [data-testid="section-header"]`)
+        || (typeof item.querySelector === 'function' && item.querySelector(`${MAIN_HEADER_SELECTOR}, [data-testid="section-header"]`))
+      ) {
+        break;
+      }
+      const row = typeof item.querySelector === 'function' ? item.querySelector(NATIVE_ROW_SELECTOR) : null;
+      if (row) {
+        if (row.getAttribute?.('data-pinned') === 'true') {
+          lastPinnedRowIdx = idx;
+        } else {
+          sawFolderOrUnpinned = true;
+        }
+        continue;
+      }
+      if (!looksLikeHostSpacerItem(item)) {
+        sawFolderOrUnpinned = true;
+        continue;
+      }
       const nonRecentChild = Array.from(item.children || []).find((ch) => ch && ch.getAttribute?.('data-testid') !== SECTION_TESTID);
       const rawH = String(nonRecentChild?.style?.height || '');
-      const hasSpacerHint = /\b(?:8|10|12|14|16)px\b/.test(rawH)
+      const hasExplicitSpacerHint = /\b(?:8|10|12|14|16)px\b/.test(rawH)
         || /\bh-3\b/.test(String(nonRecentChild?.className || ''))
-        || item.querySelector?.('[data-testid="spacer-section-pinned"]');
-      if (hasSpacerHint) {
+        || Boolean(item.querySelector?.('[data-testid="spacer-section-pinned"]'));
+      if (hasExplicitSpacerHint || (!sawFolderOrUnpinned && idx > lastPinnedRowIdx)) {
         return { spacerEl: item, spacerIndex: String(idx), sidebarList: listEl, method: 'dom' };
       }
     }
@@ -6612,20 +6632,55 @@
 
         const virtualInner = findVirtualInnerInSidebarList(sidebarList);
         const hasPinnedHeaderInList = Boolean(sidebarList.querySelector?.(PINNED_HEADER_SELECTOR));
-        if (virtualInner && !hasPinnedHeaderInList) {
-          return {
-            mode: 'fallback-scroll-away',
-            parent: sidebarList.parentElement,
-            beforeNode: sidebarList,
-            sidebarList,
-            scrollHost: sidebarList,
-            stickySlotParent: sidebarList.parentElement,
-            stickySlotBefore: sidebarList,
-            scrollSlotParent: sidebarList.parentElement,
-            scrollSlotBefore: sidebarList,
-            externalToScroll: true,
-            ownScroll: true
-          };
+        if (virtualInner) {
+          if (hasPinnedHeaderInList) {
+            const pinnedHdrEl = sidebarList.querySelector?.(PINNED_HEADER_SELECTOR) || null;
+            const pinnedWrapEl = pinnedHdrEl && typeof pinnedHdrEl.closest === 'function' ? pinnedHdrEl.closest('[data-index]') : null;
+            const pinnedIdxNum = pinnedWrapEl ? Number.parseInt(String(pinnedWrapEl.getAttribute?.('data-index') ?? ''), 10) : -1;
+            const hasMainHdr = Boolean(sidebarList.querySelector?.(MAIN_HEADER_SELECTOR));
+            const mountedItems = Array.from(sidebarList.querySelectorAll?.('[data-index]') || []).filter((el) => (
+              el && el.nodeType === 1 && !el.closest?.(`[data-testid="${SECTION_TESTID}"]`)
+            ));
+            let afterPinnedCount = 0;
+            let hasPinnedRow = false;
+            for (let mi = 0; mi < mountedItems.length; mi += 1) {
+              const it = mountedItems[mi];
+              const idxVal = Number.parseInt(String(it.getAttribute?.('data-index') ?? ''), 10);
+              if (Number.isInteger(idxVal) && idxVal > pinnedIdxNum) {
+                afterPinnedCount += 1;
+                if (it.querySelector?.(`${NATIVE_ROW_SELECTOR}[data-pinned="true"]`)) {
+                  hasPinnedRow = true;
+                }
+              }
+            }
+            if (!hasMainHdr && (afterPinnedCount >= 2 || hasPinnedRow)) {
+              return {
+                mode: 'pinned-spacer-pending',
+                parent: null,
+                beforeNode: null,
+                sidebarList,
+                scrollHost: sidebarList,
+                stickySlotParent: sidebarList.parentElement,
+                stickySlotBefore: sidebarList,
+                externalToScroll: false,
+                ownScroll: true
+              };
+            }
+          } else {
+            return {
+              mode: 'fallback-scroll-away',
+              parent: sidebarList.parentElement,
+              beforeNode: sidebarList,
+              sidebarList,
+              scrollHost: sidebarList,
+              stickySlotParent: sidebarList.parentElement,
+              stickySlotBefore: sidebarList,
+              scrollSlotParent: sidebarList.parentElement,
+              scrollSlotBefore: sidebarList,
+              externalToScroll: true,
+              ownScroll: true
+            };
+          }
         }
 
         return {
@@ -11902,7 +11957,7 @@
       }
       if (Math.abs(rawDx) > Math.abs(dy) * 1.5) return;
 
-      const naturalH = measureFallbackNaturalHeight();
+      const naturalH = lastScrollAwayNaturalHeight > 0 ? lastScrollAwayNaturalHeight : measureFallbackNaturalHeight();
       if (naturalH <= 0) return;
       pendingScrollBackAlignUntil = 0;
 
@@ -12275,13 +12330,30 @@
       }
       const scrollTop = Number(activeScrollHost.scrollTop || 0);
       let nextActive = stickyBarActive;
-      if (activeMountMode === 'fallback-scroll-away') {
+      if (activeMountMode === 'pinned-spacer-pending') {
+        nextActive = false;
+      } else if (activeMountMode === 'fallback-scroll-away') {
         const naturalH = (stickyBarActive && scrollTop > 20 && lastScrollAwayNaturalHeight > 0 && scrollAwayOffset >= lastScrollAwayNaturalHeight)
           ? lastScrollAwayNaturalHeight
           : measureFallbackNaturalHeight();
         nextActive = computeFallbackStickyActive(naturalH, scrollAwayOffset, scrollTop, stickyBarActive);
       } else if (sectionEl.isConnected === false) {
-        nextActive = activeMountMode === 'pinned-spacer' && scrollTop > 20;
+        let spacerBelowViewport = false;
+        if (/^\d+$/.test(lockedSpacerIndex) && typeof activeScrollHost.querySelectorAll === 'function') {
+          const spIdxNum = Number(lockedSpacerIndex);
+          let maxNonHeaderIdx = -1;
+          const mountedItems = activeScrollHost.querySelectorAll('[data-index]');
+          for (let i = 0; i < mountedItems.length; i += 1) {
+            const it = mountedItems[i];
+            if (it.matches?.(PINNED_HEADER_SELECTOR) || it.querySelector?.(PINNED_HEADER_SELECTOR)) continue;
+            const idxVal = Number.parseInt(String(it.getAttribute?.('data-index') ?? ''), 10);
+            if (Number.isInteger(idxVal) && idxVal > maxNonHeaderIdx) maxNonHeaderIdx = idxVal;
+          }
+          if (maxNonHeaderIdx >= 0 && maxNonHeaderIdx < spIdxNum) {
+            spacerBelowViewport = true;
+          }
+        }
+        nextActive = activeMountMode === 'pinned-spacer' && scrollTop > 20 && !spacerBelowViewport;
       } else if (typeof activeScrollHost.getBoundingClientRect === 'function' && typeof sectionEl.getBoundingClientRect === 'function') {
         try {
           const scrollRect = activeScrollHost.getBoundingClientRect();
@@ -12372,6 +12444,15 @@
       const flush = () => {
         scrollSyncRafId = null;
         if (disposed || !started || !enabled) return;
+        if (activeMountMode === 'pinned-spacer-pending' && activeScrollHost && !statusFilterYieldActive) {
+          const liveSpacer = findPinnedSectionSpacer(doc, activeScrollHost);
+          if (liveSpacer && liveSpacer.spacerEl) {
+            syncAll();
+            return;
+          }
+        } else if (activeMountMode === 'pinned-spacer' && (!sectionEl || sectionEl.isConnected === false) && !statusFilterYieldActive) {
+          tryReattachCachedSectionToSpacer();
+        }
         if (activeMountMode === 'fallback-scroll-away' && activeScrollHost && !statusFilterYieldActive) {
           const st = Number(activeScrollHost.scrollTop || 0);
           if (st > 0 && (lastScrollAwayNaturalHeight <= 0 || scrollAwayOffset < lastScrollAwayNaturalHeight)) {
@@ -13011,12 +13092,38 @@
       const activePinnedCount = countActivePinnedSessions(hostCtx);
       let anchor = findRecentSectionAnchor(doc, win);
       let heldOffscreenPinnedSpacer = false;
+      const scrollTopNow = Number(activeScrollHost?.scrollTop || 0);
+
+      let spacerLikelyBelowViewport = false;
+      if (
+        activeMountMode === 'pinned-spacer'
+        && anchor?.mode === 'pinned-spacer-pending'
+        && scrollTopNow > 20
+        && /^\d+$/.test(lockedSpacerIndex)
+        && activeScrollHost
+        && typeof activeScrollHost.querySelectorAll === 'function'
+      ) {
+        const spIdxNum = Number(lockedSpacerIndex);
+        let maxNonHeaderIdx = -1;
+        const mountedItems = activeScrollHost.querySelectorAll('[data-index]');
+        for (let i = 0; i < mountedItems.length; i += 1) {
+          const it = mountedItems[i];
+          if (it.matches?.(PINNED_HEADER_SELECTOR) || it.querySelector?.(PINNED_HEADER_SELECTOR)) continue;
+          const idxVal = Number.parseInt(String(it.getAttribute?.('data-index') ?? ''), 10);
+          if (Number.isInteger(idxVal) && idxVal > maxNonHeaderIdx) maxNonHeaderIdx = idxVal;
+        }
+        if (maxNonHeaderIdx >= 0 && maxNonHeaderIdx < spIdxNum) {
+          spacerLikelyBelowViewport = true;
+        }
+      }
+
       if (
         activeMountMode === 'pinned-spacer'
         && (!anchor || anchor.mode !== 'pinned-spacer')
         && activeScrollHost
-        && Number(activeScrollHost.scrollTop || 0) > 20
         && (activePinnedCount > 0 || pinnedSectionHasFolders === true)
+        && scrollTopNow > 20
+        && !spacerLikelyBelowViewport
       ) {
         heldOffscreenPinnedSpacer = true;
         if (
@@ -13033,6 +13140,63 @@
         }
       }
 
+      const isPendingPinnedAnchor = Boolean(!heldOffscreenPinnedSpacer && anchor && anchor.mode === 'pinned-spacer-pending');
+      const holdPendingOnDeepJump = Boolean(
+        !heldOffscreenPinnedSpacer
+        && activeMountMode === 'pinned-spacer-pending'
+        && (!anchor || anchor.mode !== 'pinned-spacer')
+        && activeScrollHost
+        && scrollTopNow > 20
+        && (activePinnedCount > 0 || pinnedSectionHasFolders === true)
+      );
+
+      if (isPendingPinnedAnchor || holdPendingOnDeepJump) {
+        const prevMountMode = activeMountMode;
+        const prevStickyParent = stickySlotEl?.parentElement || null;
+        if (prevMountMode === 'pinned-spacer') {
+          clearTransientSiblingShift();
+          unmarkSpacerHostEl();
+          disconnectSectionResizeObserver();
+        }
+        if (prevMountMode === 'fallback-scroll-away') {
+          removeScrollAwaySlot();
+          disconnectSectionResizeObserver();
+        }
+        if (sectionEl && sectionEl.isConnected !== false) {
+          try { sectionEl.remove(); } catch { }
+          renderChangedWhileOffscreen = true;
+        }
+        removeStickySlot();
+        if (prevStickyParent && !hasVisibleStatusFilterUi(prevStickyParent)) {
+          prevStickyParent.removeAttribute?.('data-ag-sb-host-wrap');
+          for (const sc of Array.from(prevStickyParent.querySelectorAll?.('[data-ag-sb-host-scroll="true"]') || [])) {
+            sc?.removeAttribute?.('data-ag-sb-host-scroll');
+          }
+        }
+        activeMountMode = 'pinned-spacer-pending';
+        if (anchor?.scrollHost || anchor?.sidebarList) {
+          bindScrollHost(anchor.scrollHost || anchor.sidebarList);
+        }
+        if (isPendingPinnedAnchor && anchor?.sidebarList && activePinnedCount === 0) {
+          pinnedSectionHasFolders = true;
+        }
+        if (prevMountMode !== 'pinned-spacer-pending') {
+          notifyRecentRendered({
+            enabled: true,
+            collapsed,
+            mountMode: activeMountMode,
+            count: lastSelectedCount,
+            limit,
+            sortBy,
+            scope,
+            scopeFallback: lastScopeFallback,
+            pendingPinnedSpacer: true,
+            ids: lastRenderedIds.slice()
+          });
+        }
+        return { enabled: true, count: lastSelectedCount, ids: lastRenderedIds.slice(), pendingPinnedSpacer: true };
+      }
+
       if (!heldOffscreenPinnedSpacer && (!anchor || !anchor.parent)) {
         return { enabled: true, count: 0, ids: [] };
       }
@@ -13043,7 +13207,7 @@
         const prevMountMode = activeMountMode;
         const prevStickyParent = stickySlotEl?.parentElement || null;
         activeMountMode = anchor.mode || 'external-fallback';
-        if (prevMountMode === 'pinned-spacer' && activeMountMode !== 'pinned-spacer') {
+        if ((prevMountMode === 'pinned-spacer' || prevMountMode === 'pinned-spacer-pending') && activeMountMode !== 'pinned-spacer') {
           clearTransientSiblingShift();
           unmarkSpacerHostEl();
           clearSpacerHeightLock();

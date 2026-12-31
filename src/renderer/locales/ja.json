@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "実行中のAI会話やサブエージェントは中断せず、会話履歴・下書き・ワークスペースファイルにも一切触れません。",
   "contextMenuHub.rescueSidePanelsApply": "パネル記憶をリセット",
   "cmdPalette.cmd_rescue_hot_restart_ls": "フリーズ復旧：言語サービスをホット再起動",
-  "cmdPalette.cmd_rescue_reset_side_panels": "フリーズ復旧：サイドパネル記憶のみリセット"
+  "cmdPalette.cmd_rescue_reset_side_panels": "フリーズ復旧：サイドパネル記憶のみリセット",
+  "settingsExtra.sidebarFoldersEnabledTitle": "サイドバーに「プロジェクトフォルダ」セクションを表示",
+  "settingsExtra.sidebarFoldersEnabledDesc": "ネイティブ一覧の下にプロジェクトとカスタム仮想フォルダを表示し、ドラッグ整理に対応します。オフ時はDOM・リスナー負荷ゼロ（保存済みフォルダはディスクに保持）"
 }

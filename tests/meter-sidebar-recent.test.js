@@ -6203,3 +6203,176 @@ test('20. Fast-path collapse/expand: opaque sidebar surface + z-index lift, zero
     try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 80 }); } catch { }
   }
 });
+
+test('21. Virtual pinned expanded offscreen-below spacer never inverts above Pinned, reattaches on collapse/scroll, and tolerates data-pinned=false folder child rows', () => {
+  {
+    const { doc, win } = createMiniDom();
+    const storage = createMemoryStorage();
+    const hostWrap = doc.createElement('div');
+    const sidebarList = doc.createElement('div');
+    sidebarList.setAttribute('data-testid', 'conversation-list-sidebar');
+    sidebarList.setAttribute('data-sidebar-scroll-container', 'true');
+    const virtualInner = doc.createElement('div');
+
+    const pinnedHdrWrap = doc.createElement('div');
+    pinnedHdrWrap.setAttribute('data-index', '0');
+    const pinnedHdr = doc.createElement('div');
+    pinnedHdr.setAttribute('data-testid', 'section-header');
+    pinnedHdr.setAttribute('data-section-id', 'pinned');
+    pinnedHdr.textContent = '已固定';
+    pinnedHdrWrap.appendChild(pinnedHdr);
+    virtualInner.appendChild(pinnedHdrWrap);
+
+    const folderNodes = [];
+    for (let i = 1; i <= 16; i += 1) {
+      const fw = doc.createElement('div');
+      fw.setAttribute('data-index', String(i));
+      const fl = doc.createElement('div');
+      fl.textContent = i === 1 ? '341 GitHub提交' : `pinned-folder-${i}`;
+      fw.appendChild(fl);
+      virtualInner.appendChild(fw);
+      folderNodes.push(fw);
+    }
+    sidebarList.appendChild(virtualInner);
+    hostWrap.appendChild(sidebarList);
+    doc.body.appendChild(hostWrap);
+
+    const base = Date.now();
+    const summaries = {
+      r1: { summary: 'Recent 1', lastModifiedTime: base - 1000, annotations: { pinned: false } },
+      r2: { summary: 'Recent 2', lastModifiedTime: base - 2000, annotations: { pinned: false } }
+    };
+    sidebarList.__reactFiber$mock = {
+      memoizedProps: { value: { store: { getState: () => ({ trajectorySummaries: { summaries } }), subscribe: () => () => {} } } },
+      return: null
+    };
+
+    const ctrl = AGSidebarRecent.createSidebarRecentController({
+      document: doc,
+      window: win,
+      storage,
+      enabled: true,
+      collapsed: true,
+      limit: 10,
+      lang: 'zh-CN'
+    });
+    ctrl.start();
+    for (let f = 0; f < 6; f += 1) ctrl.refresh();
+
+    assert.equal(ctrl.getState().mountMode, 'pinned-spacer-pending');
+    assert.equal(ctrl.getState().stickyBarActive, false);
+    assert.equal(
+      Array.from(hostWrap.children).some((el) => el.getAttribute?.('data-testid') === 'ag-sidebar-recent-section'),
+      false,
+      'Must never mount recent section above Pinned while spacer is offscreen below'
+    );
+
+    sidebarList.scrollTop = 1800;
+    pinnedHdrWrap.remove();
+    for (const fn of folderNodes) fn.remove();
+    ctrl.refresh();
+    assert.equal(ctrl.getState().mountMode, 'pinned-spacer-pending', 'Deep jump past unmounted spacer must hold pending state instead of misclassifying as 0-pinned');
+
+    const scrolledSpacer = doc.createElement('div');
+    scrolledSpacer.setAttribute('data-index', '22');
+    scrolledSpacer.__reactFiber$mock = { key: 'spacer-section-pinned', return: null };
+    const scrolledInner = doc.createElement('div');
+    scrolledInner.style.height = '12px';
+    scrolledSpacer.appendChild(scrolledInner);
+    virtualInner.appendChild(scrolledSpacer);
+    sidebarList.dispatchEvent?.({ type: 'scroll' });
+    ctrl.refresh();
+    assert.equal(ctrl.getState().mountMode, 'pinned-spacer');
+    assert.equal(ctrl.getSectionEl()?.parentElement, scrolledSpacer);
+
+    sidebarList.scrollTop = 0;
+    scrolledSpacer.remove();
+    virtualInner.appendChild(pinnedHdrWrap);
+    for (const fn of folderNodes) virtualInner.appendChild(fn);
+    for (let f = 0; f < 6; f += 1) ctrl.refresh();
+    assert.equal(ctrl.getState().mountMode, 'pinned-spacer-pending', 'Re-expanding Pinned with offscreen spacer must never invert above Pinned');
+    assert.equal(
+      Array.from(hostWrap.children).some((el) => el.getAttribute?.('data-testid') === 'ag-sidebar-recent-section'),
+      false
+    );
+
+    for (const fn of folderNodes) fn.remove();
+    const collapsedSpacer = doc.createElement('div');
+    collapsedSpacer.setAttribute('data-index', '1');
+    collapsedSpacer.__reactFiber$mock = { key: 'spacer-section-pinned', return: null };
+    const collapsedInner = doc.createElement('div');
+    collapsedInner.style.height = '12px';
+    collapsedSpacer.appendChild(collapsedInner);
+    virtualInner.appendChild(collapsedSpacer);
+    ctrl.refresh();
+    assert.equal(ctrl.getState().mountMode, 'pinned-spacer');
+    assert.equal(ctrl.getSectionEl()?.parentElement, collapsedSpacer);
+
+    pinnedHdrWrap.remove();
+    collapsedSpacer.remove();
+    const zeroPinRow = doc.createElement('div');
+    zeroPinRow.setAttribute('data-index', '0');
+    virtualInner.appendChild(zeroPinRow);
+    ctrl.refresh();
+    assert.equal(ctrl.getState().mountMode, 'fallback-scroll-away');
+    ctrl.dispose();
+  }
+
+  {
+    const { doc, win } = createMiniDom();
+    const storage = createMemoryStorage();
+    const hostWrap = doc.createElement('div');
+    const sidebarList = doc.createElement('div');
+    sidebarList.setAttribute('data-testid', 'conversation-list-sidebar');
+    sidebarList.setAttribute('data-sidebar-scroll-container', 'true');
+    const virtualInner = doc.createElement('div');
+
+    const pinnedHdrWrap = doc.createElement('div');
+    pinnedHdrWrap.setAttribute('data-index', '0');
+    const pinnedHdr = doc.createElement('div');
+    pinnedHdr.setAttribute('data-testid', 'section-header');
+    pinnedHdr.setAttribute('data-section-id', 'pinned');
+    pinnedHdr.textContent = '已固定';
+    pinnedHdrWrap.appendChild(pinnedHdr);
+    virtualInner.appendChild(pinnedHdrWrap);
+
+    const folderWrap = doc.createElement('div');
+    folderWrap.setAttribute('data-index', '1');
+    folderWrap.textContent = '341 GitHub提交';
+    virtualInner.appendChild(folderWrap);
+
+    const childRowWrap = doc.createElement('div');
+    childRowWrap.setAttribute('data-index', '2');
+    const childRow = doc.createElement('div');
+    childRow.setAttribute('data-testid', 'conversation-row-sidebar');
+    childRow.setAttribute('data-pinned', 'false');
+    childRowWrap.appendChild(childRow);
+    virtualInner.appendChild(childRowWrap);
+
+    const spacerWrap = doc.createElement('div');
+    spacerWrap.setAttribute('data-index', '3');
+    const spInner = doc.createElement('div');
+    spInner.style.height = '12px';
+    spacerWrap.appendChild(spInner);
+    virtualInner.appendChild(spacerWrap);
+
+    sidebarList.appendChild(virtualInner);
+    hostWrap.appendChild(sidebarList);
+    doc.body.appendChild(hostWrap);
+
+    const ctrl = AGSidebarRecent.createSidebarRecentController({
+      document: doc,
+      window: win,
+      storage,
+      enabled: true,
+      collapsed: true,
+      limit: 10,
+      lang: 'zh-CN'
+    });
+    ctrl.start();
+    ctrl.refresh();
+    assert.equal(ctrl.getState().mountMode, 'pinned-spacer', 'DOM spacer fallback must traverse past data-pinned=false child rows inside pinned folders');
+    assert.equal(ctrl.getSectionEl()?.parentElement, spacerWrap);
+    ctrl.dispose();
+  }
+});

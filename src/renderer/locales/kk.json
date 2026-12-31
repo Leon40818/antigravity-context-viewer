@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "Істеп тұрған ЖИ чаттарын немесе фондық субагенттерді ҮЗБЕЙДІ; чат тарихы, нобайлар және жұмыс аймағы файлдары өзгеріссіз қалады.",
   "contextMenuHub.rescueSidePanelsApply": "Тазартуды растау",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Қатып қалудан құтқару: Тіл серверін жылдам қайта іске қосу",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Қатып қалудан құтқару: Тек бүйір панель жадын тазарту"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Қатып қалудан құтқару: Тек бүйір панель жадын тазарту",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Бүйірлік тақтада «Жоба қалталары» бөлімін көрсету",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Негізгі тізімнің астында жобалар мен арнайы виртуалды қалталарды көрсетеді; өшірілгенде DOM немесе тыңдаушы жүктемесі нөлге тең (сақталған қалталар дискіде сақталады)"
 }

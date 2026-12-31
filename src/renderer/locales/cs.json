@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "NEPŘERUŠÍ běžící AI chaty ani podagenty na pozadí; historie, koncepty a soubory pracovního prostoru zůstanou nedotčeny.",
   "contextMenuHub.rescueSidePanelsApply": "Potvrdit reset panelů",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Záchrana při zamrznutí: Rychlý restart jazykového serveru",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Záchrana při zamrznutí: Resetovat jen paměť bočních panelů"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Záchrana při zamrznutí: Resetovat jen paměť bočních panelů",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Zobrazit sekci „Složky projektů“ v postranním panelu",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Zobrazí projekty pracovního prostoru a vlastní virtuální složky pod nativním seznamem s přetahováním; při vypnutí nulová režie DOM a posluchačů (uložené složky zůstanou na disku)"
 }

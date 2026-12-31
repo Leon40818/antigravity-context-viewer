@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "HINDI nakakaabala sa tumatakbong AI chat o background subagent; nananatiling ligtas ang chat history, draft, at mga workspace file.",
   "contextMenuHub.rescueSidePanelsApply": "Kumpirmahin ang Pag-reset",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Pagsagip sa Pag-hang: I-hot-restart ang language server",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Pagsagip sa Pag-hang: I-reset lang ang memorya ng side panel"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Pagsagip sa Pag-hang: I-reset lang ang memorya ng side panel",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Ipakita ang seksyong \"Mga Folder ng Proyekto\" sa sidebar",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Ipinapakita ang mga proyekto at custom na virtual folder sa ibaba ng native na listahan na may drag-to-file; walang overhead sa DOM o listener kapag naka-off (nananatiling ligtas sa disk ang mga naka-save na folder)"
 }

@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "Çalışan YZ sohbetlerini veya arka plan alt ajanlarını KESMEZ; geçmiş, taslaklar ve çalışma alanı dosyaları korunur.",
   "contextMenuHub.rescueSidePanelsApply": "Panel Sıfırlamayı Onayla",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Donma Kurtarma: Dil sunucusunu sıcak yeniden başlat",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Donma Kurtarma: Yalnızca yan panel belleğini sıfırla"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Donma Kurtarma: Yalnızca yan panel belleğini sıfırla",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Kenar çubuğunda \"Proje Klasörleri\" bölümünü göster",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Çalışma alanı projelerini ve özel sanal klasörleri yerel listenin altında sürükle-bırak desteğiyle gösterir; kapalıyken sıfır DOM veya dinleyici yükü (kayıtlı klasörler diskte korunur)"
 }

@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "Unterbricht KEINE laufenden KI-Chats oder Subagenten; Chatverlauf, Entwürfe und Arbeitsbereichsdateien bleiben unberührt.",
   "contextMenuHub.rescueSidePanelsApply": "Panel-Reset bestätigen",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Hänger-Rettung: Sprachserver heiß neu starten",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Hänger-Rettung: Nur Seitenpanel-Speicher zurücksetzen"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Hänger-Rettung: Nur Seitenpanel-Speicher zurücksetzen",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Bereich „Projektordner“ in der Seitenleiste anzeigen",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Zeigt Arbeitsbereichsprojekte und eigene virtuelle Ordner unterhalb der nativen Liste mit Drag-and-Drop; bei Deaktivierung null DOM- oder Listener-Overhead (gespeicherte Ordner bleiben erhalten)"
 }

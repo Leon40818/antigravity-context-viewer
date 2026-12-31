@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "N’interrompt PAS les chats IA ni les sous-agents en cours ; l’historique, les brouillons et les fichiers de l’espace de travail restent intacts.",
   "contextMenuHub.rescueSidePanelsApply": "Confirmer la réinitialisation",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Secours blocage : Redémarrer le serveur de langage à chaud",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Secours blocage : Réinitialiser la mémoire des panneaux latéraux"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Secours blocage : Réinitialiser la mémoire des panneaux latéraux",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Afficher la section « Dossiers de projet » dans la barre latérale",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Affiche les projets et dossiers virtuels personnalisés sous la liste native avec glisser-déposer ; zéro surcharge DOM ou écouteurs une fois désactivé (les dossiers enregistrés restent intacts sur le disque)"
 }

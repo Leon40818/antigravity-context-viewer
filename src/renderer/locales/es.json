@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "NO interrumpe chats de IA ni subagentes activos; historial, borradores y archivos del espacio de trabajo permanecen intactos.",
   "contextMenuHub.rescueSidePanelsApply": "Confirmar restablecimiento",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Rescate de bloqueos: Reiniciar servidor de lenguaje en caliente",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Rescate de bloqueos: Restablecer solo memoria de paneles laterales"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Rescate de bloqueos: Restablecer solo memoria de paneles laterales",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Mostrar la sección «Carpetas de proyectos» en la barra lateral",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Muestra proyectos del espacio de trabajo y carpetas virtuales personalizadas debajo de la lista nativa con arrastrar y soltar; cero carga de DOM o listeners al desactivar (las carpetas guardadas permanecen en disco)"
 }

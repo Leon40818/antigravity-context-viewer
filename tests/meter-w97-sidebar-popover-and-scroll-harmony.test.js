@@ -621,7 +621,7 @@ test(
     assert.equal(d.dataTheme, 'dark');
     assert.equal(d.switchRowCount, 3);
     assert.equal(d.captionText, '显示选项');
-    assert.equal(d.firstLabelText, '归类后从原列表（已固定/运行中/空闲）隐藏');
+    assert.equal(d.firstLabelText, '归类后从原列表（运行中/空闲）隐藏');
     assert.equal(d.secondLabelText, '隐藏空项目文件夹');
     assert.equal(d.thirdLabelText, '跨账号共享置顶与文件夹布局');
     assert.equal(

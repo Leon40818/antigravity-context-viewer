@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "ක්‍රියාත්මක AI සංවාද හෝ පසුබිම් උප-නියෝජිතයන් බාධා නොකරයි; සංවාද ඉතිහාසය, කෙටුම්පත් සහ වැඩබිම් ගොනු නොවෙනස්ව පවතී.",
   "contextMenuHub.rescueSidePanelsApply": "පැනල් යළි සැකසීම තහවුරු කරන්න",
   "cmdPalette.cmd_rescue_hot_restart_ls": "හිරවීම් මුදාගැනීම: භාෂා සේවාදායකය ක්ෂණිකව යළි අරඹන්න",
-  "cmdPalette.cmd_rescue_reset_side_panels": "හිරවීම් මුදාගැනීම: පැති පැනල් මතකය පමණක් යළි සකසන්න"
+  "cmdPalette.cmd_rescue_reset_side_panels": "හිරවීම් මුදාගැනීම: පැති පැනල් මතකය පමණක් යළි සකසන්න",
+  "settingsExtra.sidebarFoldersEnabledTitle": "පැති තීරුවේ \"ව්‍යාපෘති ෆෝල්ඩර\" කොටස පෙන්වන්න",
+  "settingsExtra.sidebarFoldersEnabledDesc": "මූලික පැති තීරු ලැයිස්තුවට පහළින් ව්‍යාපෘති සහ අභිරුචි අතථ්‍ය ෆෝල්ඩර පෙන්වයි; අක්‍රිය කළ විට DOM හෝ සවන්දෙන්නන්ගේ බර ශුන්‍ය වේ (සුරැකි ෆෝල්ඩර තැටියේ ආරක්ෂිතව පවතී)"
 }

@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "TIDAK mengganggu sembang AI atau sub-ejen latar belakang yang sedang berjalan; sejarah, draf dan fail ruang kerja kekal utuh.",
   "contextMenuHub.rescueSidePanelsApply": "Sahkan Tetapan Semula Panel",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Penyelamatan Sekat: Mula semula panas pelayan bahasa",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Penyelamatan Sekat: Tetapkan semula memori panel sisi sahaja"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Penyelamatan Sekat: Tetapkan semula memori panel sisi sahaja",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Tunjukkan bahagian \"Folder Projek\" di bar sisi",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Memaparkan projek ruang kerja dan folder maya tersuai di bawah senarai asal dengan seret dan lepas; tiada beban DOM atau pendengar apabila dimatikan (folder disimpan kekal selamat pada cakera)"
 }

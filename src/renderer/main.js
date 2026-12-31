@@ -1077,6 +1077,15 @@
   let sidebarBatchManageEnabled = readBootBoolPrefDefaultTrue('sidebarBatchManageEnabled', 'ag_sidebar_batch_manage_enabled');
   let sidebarStorageBadgeEnabled = readBootBoolPrefDefaultTrue('sidebarStorageBadgeEnabled', 'ag_sidebar_storage_badge_enabled');
   let sidebarArchiveBoxEnabled = readBootBoolPrefDefaultTrue('sidebarArchiveBoxEnabled', 'ag_sidebar_archive_box_enabled');
+  let sidebarFoldersEnabled = (() => {
+    try {
+      const boot = getBootSettingsSnapshot();
+      if (typeof boot?.sidebarFoldersEnabled === 'boolean') return boot.sidebarFoldersEnabled;
+      if (typeof boot?.uiPreferences?.sidebarFoldersEnabled === 'boolean') return boot.uiPreferences.sidebarFoldersEnabled;
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('ag_sidebar_folders_enabled') : null;
+      return saved === 'true';
+    } catch { return false; }
+  })();
   let questionNavCapsuleEnabled = readBootBoolPrefDefaultTrue('questionNavCapsuleEnabled', 'ag_question_nav_capsule_enabled');
   function normalizeQuestionNavCapsuleStyle(raw) {
     const s = String(raw == null ? '' : raw).trim().toLowerCase();
@@ -53917,6 +53926,10 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
         if (savedSidebarArchiveBox !== undefined && !isPrefToggleInFlight('sidebarArchiveBoxEnabled')) {
           setSidebarArchiveBoxEnabled(savedSidebarArchiveBox !== false, { persist: false, syncUi: false });
         }
+        const savedSidebarFolders = settingsRes.sidebarFoldersEnabled ?? settingsRes.uiPreferences?.sidebarFoldersEnabled;
+        if (savedSidebarFolders !== undefined && !isPrefToggleInFlight('sidebarFoldersEnabled')) {
+          setSidebarFoldersEnabled(savedSidebarFolders === true, { persist: false, syncUi: false });
+        }
         const savedQuestionNav = settingsRes.questionNavCapsuleEnabled ?? settingsRes.uiPreferences?.questionNavCapsuleEnabled;
         if (savedQuestionNav !== undefined && !isPrefToggleInFlight('questionNavCapsuleEnabled')) {
           setQuestionNavCapsuleEnabled(savedQuestionNav !== false, { persist: false, syncUi: false, source: 'main-restore' });
@@ -57591,6 +57604,23 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
       try { syncHostSettingsUi(); } catch { }
     }
     return sidebarArchiveBoxEnabled;
+  }
+
+  function setSidebarFoldersEnabled(enabled, opts = {}) {
+    const next = Boolean(enabled);
+    sidebarFoldersEnabled = next;
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem('ag_sidebar_folders_enabled', next ? 'true' : 'false'); } catch { }
+    try { sidebarFoldersUiCtrl?.setEnabled?.(next); } catch { }
+    if (opts.persist !== false && (typeof window?.contextMeterAPI?.saveSettings === 'function' || hasLiveHttpBridge())) {
+      void saveSettingsPayloadBridge({
+        sidebarFoldersEnabled: next,
+        uiPreferences: { sidebarFoldersEnabled: next }
+      });
+    }
+    if (opts.syncUi !== false) {
+      try { syncHostSettingsUi(); } catch { }
+    }
+    return sidebarFoldersEnabled;
   }
 
   function setQuestionNavCapsuleEnabled(enabled, opts = {}) {
@@ -61553,6 +61583,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
     if (activeAcc.accountScopeKey && activeAcc.accountScopeKey !== 'anonymous' && !quotaState.accountScopeKey) {
       quotaState.accountScopeKey = activeAcc.accountScopeKey;
       try { sidebarRecentCtrl?.setAccountScopeKey?.(activeAcc.accountScopeKey); } catch { }
+      try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(activeAcc.accountScopeKey); } catch { }
     }
     quotaState.snapshot = activeAcc.quotaSnapshot;
     quotaState.lastSuccessAtMs = activeAcc.lastQuotaUpdatedAtMs || Date.now();
@@ -62557,6 +62588,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
             sidebarBatchManageEnabled: Boolean(sidebarBatchManageEnabled),
             sidebarStorageBadgeEnabled: Boolean(sidebarStorageBadgeEnabled),
             sidebarArchiveBoxEnabled: Boolean(sidebarArchiveBoxEnabled),
+            sidebarFoldersEnabled: Boolean(sidebarFoldersEnabled),
             panelDockMode,
             auxCoexistMode,
             auxLayoutShortcut,
@@ -62714,6 +62746,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
               sidebarBatchManageEnabled: buildSwFb('sidebarBatchManageEnabled', sidebarBatchManageEnabled),
               sidebarStorageBadgeEnabled: buildSwFb('sidebarStorageBadgeEnabled', sidebarStorageBadgeEnabled),
               sidebarArchiveBoxEnabled: buildSwFb('sidebarArchiveBoxEnabled', sidebarArchiveBoxEnabled),
+              sidebarFoldersEnabled: buildSwFb('sidebarFoldersEnabled', sidebarFoldersEnabled),
               questionNavCapsuleEnabled: buildSwFb('questionNavCapsuleEnabled', questionNavCapsuleEnabled),
               nextPromptEnabled: buildSwFb('nextPromptEnabled', nextPromptEnabled),
               workStepsTranslateEnabled: buildSwFb('workStepsTranslateEnabled', workStepsTranslateEnabled),
@@ -63749,6 +63782,20 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
             statusId: '',
             localStorageKey: 'ag_sidebar_archive_box_enabled',
             onApplyState: (val) => { setSidebarArchiveBoxEnabled(val, { persist: false, syncUi: false }); },
+            onUiSync: () => { syncHostSettingsUi(); }
+          });
+          return;
+        }
+        if (key === 'sidebarFoldersEnabled') {
+          const prev = sidebarFoldersEnabled;
+          void persistBooleanPreferenceToggle({
+            payloadKey: 'sidebarFoldersEnabled',
+            next: Boolean(value),
+            prev,
+            checkboxEl: null,
+            statusId: '',
+            localStorageKey: 'ag_sidebar_folders_enabled',
+            onApplyState: (val) => { setSidebarFoldersEnabled(val, { persist: false, syncUi: false }); },
             onUiSync: () => { syncHostSettingsUi(); }
           });
           return;
@@ -83405,6 +83452,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
       resetQuotaState({ clearAccountScope: true });
       if (cleanNext) quotaState.accountScopeKey = cleanNext;
       try { sidebarRecentCtrl?.setAccountScopeKey?.(cleanNext || ''); } catch { }
+      try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(cleanNext || ''); } catch { }
       try { renderDailyUsagePill(); } catch { }
       try { if (miniCardDaily && !miniCardDaily.hidden) fillDailyUsageCard(); } catch { }
       if (!state.disposed) void syncQuotaFromHost(false, { silent: true, source: 'account_scope_switch', allowEmptyCacheOnAccountSwitch: true });
@@ -83413,6 +83461,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
     if (cleanNext && !prev) {
       quotaState.accountScopeKey = cleanNext;
       try { sidebarRecentCtrl?.setAccountScopeKey?.(cleanNext); } catch { }
+      try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(cleanNext); } catch { }
       try { renderDailyUsagePill(); } catch { }
     }
     return false;
@@ -85892,6 +85941,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
           if (canUpdateAccountScope) {
             quotaState.accountScopeKey = payload.accountScopeKey;
             try { sidebarRecentCtrl?.setAccountScopeKey?.(payload.accountScopeKey || ''); } catch { }
+            try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(payload.accountScopeKey || ''); } catch { }
           }
           if (payload.collectorVersion) quotaState.collectorVersion = payload.collectorVersion;
           if (usedBackendSource) {
@@ -87661,6 +87711,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
           accountsUiState.overview = data;
           if (data.activeAccountScopeKey && data.activeAccountScopeKey !== 'anonymous') {
             try { sidebarRecentCtrl?.setAccountScopeKey?.(data.activeAccountScopeKey); } catch { }
+            try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(data.activeAccountScopeKey); } catch { }
           }
         }
         if (out.ok === false) {
@@ -87691,6 +87742,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
           accountsUiState.overview = data;
           if (data.activeAccountScopeKey && data.activeAccountScopeKey !== 'anonymous') {
             try { sidebarRecentCtrl?.setAccountScopeKey?.(data.activeAccountScopeKey); } catch { }
+            try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(data.activeAccountScopeKey); } catch { }
           }
           if (!autoSwitchDraftDirty) {
             clearTransientAutoSwitchStatusKey();
@@ -89447,6 +89499,7 @@ if (typeof dismissNextPromptSuggestion === 'function') dismissNextPromptSuggesti
       if (payload.accountScopeKey) {
         quotaState.accountScopeKey = payload.accountScopeKey;
         try { sidebarRecentCtrl?.setAccountScopeKey?.(payload.accountScopeKey); } catch { }
+        try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(payload.accountScopeKey); } catch { }
       }
       quotaState.snapshot = payload.snapshot;
       quotaState.rawInput = null;
@@ -89476,8 +89529,10 @@ if (typeof dismissNextPromptSuggestion === 'function') dismissNextPromptSuggesti
       if (payload.accountScopeKey) {
         quotaState.accountScopeKey = payload.accountScopeKey;
         try { sidebarRecentCtrl?.setAccountScopeKey?.(payload.accountScopeKey); } catch { }
+        try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(payload.accountScopeKey); } catch { }
       } else if (payload.accountSwitched) {
         try { sidebarRecentCtrl?.setAccountScopeKey?.(''); } catch { }
+        try { sidebarFoldersUiCtrl?.setAccountScopeKey?.(''); } catch { }
       }
       quotaState.error = payload.error || null;
       quotaState.errorKind = payload.errorKind || (payload.error ? 'network' : null);
@@ -92108,6 +92163,7 @@ if (typeof dismissNextPromptSuggestion === 'function') dismissNextPromptSuggesti
           window.__agSidebarFoldersCtrl.dispose?.();
         }
         if (typeof window !== 'undefined') {
+          window.__agSidebarFoldersOptions = null;
           window.__agSidebarFoldersCtrl = null;
           window.__agSetSidebarFoldersCtrl = null;
         }
@@ -92338,7 +92394,7 @@ if (typeof dismissNextPromptSuggestion === 'function') dismissNextPromptSuggesti
             window: typeof window !== 'undefined' ? window : null,
             getTheme: getThemeFn,
             getLang: getLangFn,
-            enabled: true,
+            enabled: Boolean(sidebarFoldersEnabled),
             getAccountScopeKey: () => resolveSidebarDecorationAccountScopeKey(),
             getCurrentSessionId: () => resolveLiveStorageSessionId() || state.route || '',
             getArchivedSessionIds: () => resolveKnownArchivedSessionIds(),

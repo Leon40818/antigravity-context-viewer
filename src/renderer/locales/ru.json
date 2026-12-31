@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "НЕ прерывает запущенные чаты ИИ и фоновые субагенты; история, черновики и файлы проекта остаются нетронутыми.",
   "contextMenuHub.rescueSidePanelsApply": "Подтвердить сброс панелей",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Спасение при зависании: Горячий перезапуск языкового сервера",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Спасение при зависании: Сбросить только память боковых панелей"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Спасение при зависании: Сбросить только память боковых панелей",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Показывать раздел «Папки проектов» на боковой панели",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Отображает проекты и пользовательские виртуальные папки под стандартным списком с перетаскиванием; при отключении нулевая нагрузка DOM и слушателей (сохранённые папки остаются на диске)"
 }

@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "НЕ перериває запущені чати ШІ та фонові субагенти; історія, чернетки й файли проєкту залишаються недоторканими.",
   "contextMenuHub.rescueSidePanelsApply": "Підтвердити скидання панелей",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Порятунок від зависань: Гарячий перезапуск мовного сервера",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Порятунок від зависань: Скинути лише пам’ять бічних панелей"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Порятунок від зависань: Скинути лише пам’ять бічних панелей",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Показувати розділ «Теки проєктів» на бічній панелі",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Відображає проєкти та власні віртуальні теки під стандартним списком із перетягуванням; у вимкненому стані нульове навантаження DOM і слухачів (збережені теки залишаються на диску)"
 }

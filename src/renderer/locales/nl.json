@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "Onderbreekt GEEN actieve AI-chats of achtergrond-subagents; geschiedenis, concepten en workspace-bestanden blijven onaangeroerd.",
   "contextMenuHub.rescueSidePanelsApply": "Reset bevestigen",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Vastloop-hulp: Taalserver warm herstarten",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Vastloop-hulp: Alleen zijpaneelgeheugen resetten"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Vastloop-hulp: Alleen zijpaneelgeheugen resetten",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Sectie \"Projectmappen\" in zijbalk weergeven",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Toont werkruimteprojecten en aangepaste virtuele mappen onder de standaardlijst met slepen en neerzetten; nul DOM- of listener-overhead wanneer uitgeschakeld (opgeslagen mappen blijven behouden)"
 }

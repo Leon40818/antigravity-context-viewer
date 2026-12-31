@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "Avbryter INTE pågående AI-chattar eller bakgrundsunderagenter; chatthistorik, utkast och arbetsytefiler förblir orörda.",
   "contextMenuHub.rescueSidePanelsApply": "Bekräfta panelåterställning",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Hängningsräddning: Varmstarta språkserver",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Hängningsräddning: Återställ bara sidopanelminne"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Hängningsräddning: Återställ bara sidopanelminne",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Visa avsnittet ”Projektmappar” i sidofältet",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Visar arbetsyteprojekt och egna virtuella mappar under den inbyggda listan med dra-och-släpp; noll DOM- eller lyssnarbelastning när den är avstängd (sparade mappar finns kvar på disken)"
 }

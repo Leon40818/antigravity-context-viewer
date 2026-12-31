@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "NIE przerywa uruchomionych czatów AI ani podagentów w tle; historia, szkice i pliki projektu pozostają nienaruszone.",
   "contextMenuHub.rescueSidePanelsApply": "Potwierdź reset paneli",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Ratunek przy zawieszeniu: Gorący restart serwera języka",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Ratunek przy zawieszeniu: Resetuj tylko pamięć paneli bocznych"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Ratunek przy zawieszeniu: Resetuj tylko pamięć paneli bocznych",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Pokaż sekcję „Foldery projektów” na pasku bocznym",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Wyświetla projekty i własne foldery wirtualne pod natywną listą z obsługą przeciągania; po wyłączeniu zerowy narzut DOM i nasłuchiwaczy (zapisane foldery pozostają na dysku)"
 }

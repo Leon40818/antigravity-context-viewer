@@ -89,7 +89,7 @@
       expandAll: '展开全部',
       refresh: '刷新项目',
       options: '显示选项',
-      optHideFiled: '归类后从原列表（已固定/运行中/空闲）隐藏',
+      optHideFiled: '归类后从原列表（运行中/空闲）隐藏',
       optHideEmpty: '隐藏空项目文件夹',
       optShareAccounts: '跨账号共享置顶与文件夹布局',
       unassigned: '未归类',
@@ -116,7 +116,7 @@
       removeFromFolder: '移出当前文件夹',
       rehomeToProject: '真实迁移工作区权限…',
       rehomeC1Hint: '无本地目录，真实迁移将新建交接会话（C1）',
-      emptyFolder: '暂无对话，从下方拖入或点击 + 新建',
+      emptyFolder: '暂无对话，拖入对话或点击 + 新建',
       showMore: '展开全部 {count} 条',
       showLess: '收起',
       creating: '正在创建…',
@@ -124,6 +124,9 @@
       createdNotAssigned: '已创建新对话，但归类失败：{err}',
       createFailed: '新建对话失败：{err}',
       loadFailed: '项目文件夹读取失败：{err}',
+      readOnlyDegradedNotice: '文件夹数据处于只读保护模式（未改动本地文件），请点击刷新或恢复备份',
+      restoreBackupBtn: '恢复备份',
+      restoredBackupToast: '已从备份恢复文件夹布局',
       saveFailed: '保存失败：{err}',
       actionFailed: '操作失败：{err}',
       actionUnavailable: '当前宿主暂不支持该操作',
@@ -160,7 +163,7 @@
       dialogSave: '保存',
       dialogConfirmDelete: '确定删除虚拟文件夹「{name}」吗？（其中的 {count} 条对话不会被删除，仅回到原位置）',
       dialogConfirmDeleteConvTitle: '永久删除对话',
-      dialogConfirmDeleteConvBody: '确定永久删除对话「{title}」吗？此操作不可撤销。',
+      dialogConfirmDeleteConvBody: '确定永久删除对话「{title}」吗？此操作不可撤销（若仅想移出文件夹，请点取消并选择「移出当前文件夹」）。',
       dialogConfirmDeleteRunningWarn: '注意：该对话当前正在运行中，删除将立即终止并丢失内容。',
       deleteConfirmBtn: '删除',
       deleteConvConfirmBtn: '永久删除',
@@ -175,7 +178,7 @@
       expandAll: '展開全部',
       refresh: '重新整理專案',
       options: '顯示選項',
-      optHideFiled: '歸類後從原清單（已固定/執行中/空閒）隱藏',
+      optHideFiled: '歸類後從原清單（執行中/空閒）隱藏',
       optHideEmpty: '隱藏空專案資料夾',
       optShareAccounts: '跨帳號共用置頂與資料夾版面',
       unassigned: '未歸類',
@@ -202,7 +205,7 @@
       removeFromFolder: '移出目前資料夾',
       rehomeToProject: '真實遷移工作區權限…',
       rehomeC1Hint: '無本地目錄，真實遷移將新建交接會話（C1）',
-      emptyFolder: '暫無對話，從下方拖入或點擊 + 新增',
+      emptyFolder: '暫無對話，拖入對話或點擊 + 新增',
       showMore: '展開全部 {count} 條',
       showLess: '收合',
       creating: '建立中…',
@@ -210,6 +213,9 @@
       createdNotAssigned: '已建立新對話，但歸類失敗：{err}',
       createFailed: '新增對話失敗：{err}',
       loadFailed: '專案資料夾讀取失敗：{err}',
+      readOnlyDegradedNotice: '資料夾資料處於唯讀保護模式（未改動本機檔案），請點擊重新整理或復原備份',
+      restoreBackupBtn: '復原備份',
+      restoredBackupToast: '已從備份復原資料夾版面',
       saveFailed: '儲存失敗：{err}',
       actionFailed: '操作失敗：{err}',
       actionUnavailable: '目前宿主暫不支援該操作',
@@ -246,7 +252,7 @@
       dialogSave: '儲存',
       dialogConfirmDelete: '確定刪除虛擬資料夾「{name}」嗎？（其中的 {count} 條對話不會被刪除，僅回到原位置）',
       dialogConfirmDeleteConvTitle: '永久刪除對話',
-      dialogConfirmDeleteConvBody: '確定永久刪除對話「{title}」嗎？此操作不可復原。',
+      dialogConfirmDeleteConvBody: '確定永久刪除對話「{title}」嗎？此操作不可復原（若僅想移出資料夾，請按取消並選擇「移出目前資料夾」）。',
       dialogConfirmDeleteRunningWarn: '注意：該對話目前正在執行中，刪除將立即終止並遺失內容。',
       deleteConfirmBtn: '刪除',
       deleteConvConfirmBtn: '永久刪除',
@@ -261,7 +267,7 @@
       expandAll: 'Expand all',
       refresh: 'Refresh projects',
       options: 'Display options',
-      optHideFiled: 'Hide filed chats from Pinned / Running / Idle',
+      optHideFiled: 'Hide filed chats from Running / Idle',
       optHideEmpty: 'Hide empty project folders',
       optShareAccounts: 'Share pins & folder layout across accounts',
       unassigned: 'Unassigned',
@@ -288,7 +294,7 @@
       removeFromFolder: 'Remove from folder',
       rehomeToProject: 'Migrate workspace permissions…',
       rehomeC1Hint: 'No local folder; migration creates a handoff chat (C1)',
-      emptyFolder: 'No chats yet. Drag from below or click +.',
+      emptyFolder: 'No chats yet. Drag a chat here or click +.',
       showMore: 'Show all {count}',
       showLess: 'Show less',
       creating: 'Creating…',
@@ -296,6 +302,9 @@
       createdNotAssigned: 'Created conversation, but folder assign failed: {err}',
       createFailed: 'Failed to create conversation: {err}',
       loadFailed: 'Failed to load project folders: {err}',
+      readOnlyDegradedNotice: 'Folder store is in read-only protection mode (disk file untouched). Click Refresh or Restore backup.',
+      restoreBackupBtn: 'Restore backup',
+      restoredBackupToast: 'Restored folder layout from backup',
       saveFailed: 'Save failed: {err}',
       actionFailed: 'Action failed: {err}',
       actionUnavailable: 'Action unavailable in current host',
@@ -332,7 +341,7 @@
       dialogSave: 'Save',
       dialogConfirmDelete: 'Delete virtual folder "{name}"? Its {count} chats will stay intact and return to their original location.',
       dialogConfirmDeleteConvTitle: 'Permanently delete conversation',
-      dialogConfirmDeleteConvBody: 'Permanently delete "{title}"? This cannot be undone.',
+      dialogConfirmDeleteConvBody: 'Permanently delete "{title}"? This cannot be undone (to only unfile it, cancel and choose "Remove from folder").',
       dialogConfirmDeleteRunningWarn: 'Warning: this conversation is currently running.',
       deleteConfirmBtn: 'Delete',
       deleteConvConfirmBtn: 'Delete permanently',
@@ -507,8 +516,9 @@
         --ag-sf-scroll-thumb: color-mix(in srgb, var(--ag-host-fg) 16%, transparent);
         display: flex;
         flex-direction: column;
+        flex-shrink: 0;
         gap: 2px;
-        margin: 0 0 6px;
+        margin: 4px 0 2px;
         padding: 2px 2px 4px;
         border: 0;
         border-radius: 0;
@@ -516,6 +526,7 @@
         color: var(--ag-host-fg);
         font-size: 12px;
         line-height: 1.35;
+        contain: layout style;
         user-select: none;
         -webkit-app-region: no-drag;
         app-region: no-drag;
@@ -694,10 +705,11 @@
         display: flex;
         flex-direction: column;
         gap: 1px;
-        max-height: 340px;
+        max-height: min(340px, 38vh);
         overflow-y: auto;
         overflow-x: hidden;
         overscroll-behavior-y: contain;
+        contain: layout style;
         padding: 0 4px 0 2px;
       }
       [data-testid="ag-sidebar-folders-section"] .ag-sf-tree[data-native-scrollbar="true"]::-webkit-scrollbar {
@@ -1285,8 +1297,9 @@
       ${NATIVE_ROW_SELECTOR}[${FILED_NATIVE_ATTR}="true"] {
         display: none !important;
       }
-      ${SIDEBAR_LIST_SELECTOR} {
-        overscroll-behavior-y: auto !important;
+      [data-index] ${NATIVE_ROW_SELECTOR}[${FILED_NATIVE_ATTR}="true"] {
+        display: flex !important;
+        opacity: 0.42 !important;
       }
     `;
   }
@@ -1493,7 +1506,7 @@
     for (const s of allSessions) {
       if (s.overrideFolderId && customNodeMap.has(s.overrideFolderId)) {
         customNodeMap.get(s.overrideFolderId).items.push(s);
-        if (s.isFiled) filedSessionIds.add(s.id);
+        if (s.isFiled && !s.pinned) filedSessionIds.add(s.id);
         continue;
       }
       if (!s.projectId || s.projectId === OUTSIDE_OF_PROJECT_ID) {
@@ -1519,7 +1532,7 @@
         });
       }
       projMap.get(s.projectId).directItems.push(s);
-      if (s.isFiled) filedSessionIds.add(s.id);
+      if (s.isFiled && !s.pinned) filedSessionIds.add(s.id);
     }
 
     const topVirtualFolders = [];
@@ -1564,16 +1577,10 @@
     const sidebarList = doc.querySelector(SIDEBAR_LIST_SELECTOR);
     if (sidebarList && sidebarList.parentElement && sidebarList.parentElement !== doc.body) {
       const parent = sidebarList.parentElement;
-      const orderedSiblings = [
-        doc.querySelector(FILTER_BAR_SELECTOR),
-        doc.querySelector(RECENT_SECTION_SELECTOR),
-        doc.querySelector(RECENT_STICKY_SELECTOR),
-        doc.querySelector(RECENT_SCROLL_SELECTOR),
-        doc.querySelector(STATUS_RESULTS_SELECTOR)
-      ].filter((el) => el && el.parentElement === parent);
+      const nextSib = sidebarList.nextSibling || null;
       return {
         parent,
-        beforeNode: orderedSiblings[0] || sidebarList
+        beforeNode: nextSib
       };
     }
     const leftSidebar = doc.querySelector('[data-testid="left-sidebar"]');
@@ -1601,6 +1608,9 @@
     let enabled = options.enabled !== false;
     let disposed = false;
     let mounted = false;
+    let runtimeBound = false;
+    let dragListenersBound = false;
+    let backendDegradedReadOnly = false;
     let rootEl = null;
     let styleEl = null;
     let activeMenuEl = null;
@@ -1614,11 +1624,20 @@
     let reduxUnsub = null;
     let boundStore = null;
     let mountObserver = null;
+    let mountBusUnsub = null;
+    let scrollElBound = null;
+    let isNativeListScrolling = false;
+    let scrollIdleTimer = null;
+    let deferredRenderAfterScroll = false;
     let renderTimer = null;
     let visibilitySyncRaf = null;
     let loadInFlight = false;
     let loadedOnce = false;
     let lastFiledSessionIds = new Set();
+    let lastReduxSummariesRef = null;
+    let lastRenderedCurrentSid = '';
+    let lastFullRenderSig = '';
+    let lastGroupedSnapshot = null;
 
     let editingSessionId = '';
     let editingDraft = '';
@@ -1692,13 +1711,17 @@
     }
 
     function writeLocalMirror() {
+      if (backendDegradedReadOnly) return;
       try {
         win?.localStorage?.setItem?.(getScopedMirrorKey(), JSON.stringify({
+          sectionCollapsed: folderState.sectionCollapsed === true,
           hideFiledFromNativeList: folderState.hideFiledFromNativeList === true,
+          hideFiledUserConfigured: folderState.hideFiledUserConfigured === true,
           hideEmptyProjects: folderState.hideEmptyProjects === true,
           shareAcrossAccounts: folderState.shareAcrossAccounts !== false,
           collapsedById: folderState.collapsedById || {},
           pinnedFolderIds: Array.isArray(folderState.pinnedFolderIds) ? folderState.pinnedFolderIds : [],
+          customFolders: Array.isArray(folderState.customFolders) ? folderState.customFolders : [],
           sessionFolderOverrides: folderState.sessionFolderOverrides || {}
         }));
       } catch { }
@@ -1974,6 +1997,7 @@
     }
 
     function syncReduxSubscription() {
+      if (disposed || !enabled) return;
       const svc = resolveHostServices();
       const store = svc?.reduxStore || null;
       if (store === boundStore) return;
@@ -1987,9 +2011,9 @@
           reduxUnsub = store.subscribe(() => {
             if (disposed || !enabled) return;
             if (doc?.hidden) return;
+            const liveSums = readLiveSummaries();
             if (pendingNav) {
-              const sums = readLiveSummaries();
-              if (sums && Object.hasOwn(sums, pendingNav.id)) {
+              if (liveSums && Object.hasOwn(liveSums, pendingNav.id)) {
                 const targetId = pendingNav.id;
                 const age = Date.now() - pendingNav.startedAt;
                 pendingNav = null;
@@ -2002,10 +2026,38 @@
               deferredRenderAfterEdit = true;
               return;
             }
-            scheduleRender();
+            const curSid = String(getCurrentSessionId() || '').trim();
+            if (liveSums === lastReduxSummariesRef && curSid === lastRenderedCurrentSid) {
+              return;
+            }
+            if (liveSums === lastReduxSummariesRef && curSid !== lastRenderedCurrentSid && patchActiveRowInPlace(curSid)) {
+              lastRenderedCurrentSid = curSid;
+              return;
+            }
+            lastReduxSummariesRef = liveSums;
+            scheduleRender(280);
           });
         } catch { }
       }
+    }
+
+    function patchActiveRowInPlace(nextSid) {
+      if (!rootEl || rootEl.isConnected === false) return false;
+      const prevRows = rootEl.querySelectorAll?.('.ag-sf-conv-row.is-active') || [];
+      for (const r of prevRows) {
+        if (r.getAttribute(CONV_ROW_ATTR) !== nextSid) {
+          r.classList.remove('is-active');
+        }
+      }
+      if (nextSid) {
+        const rows = rootEl.querySelectorAll?.(`[${CONV_ROW_ATTR}]`) || [];
+        for (const r of rows) {
+          if (r.getAttribute(CONV_ROW_ATTR) === nextSid) {
+            r.classList.add('is-active');
+          }
+        }
+      }
+      return true;
     }
 
     function scheduleRender(delayMs = 90) {
@@ -2014,15 +2066,27 @@
         deferredRenderAfterEdit = true;
         return;
       }
+      if (isNativeListScrolling) {
+        deferredRenderAfterScroll = true;
+        return;
+      }
       if (renderTimer) return;
       renderTimer = setTimeout(() => {
         renderTimer = null;
-        if (!disposed && enabled && !editingSessionId && !dragState?.active) render();
+        if (disposed || !enabled || editingSessionId || dragState?.active) return;
+        if (isNativeListScrolling) {
+          deferredRenderAfterScroll = true;
+          return;
+        }
+        render();
       }, delayMs);
     }
 
     function scheduleVisibilitySync() {
       if (disposed || !enabled || visibilitySyncRaf) return;
+      if (folderState.sectionCollapsed === true || folderState.hideFiledFromNativeList !== true || lastFiledSessionIds.size === 0) {
+        return;
+      }
       const raf = typeof win?.requestAnimationFrame === 'function'
         ? win.requestAnimationFrame.bind(win)
         : (fn) => setTimeout(fn, 16);
@@ -2182,8 +2246,27 @@
       void loadFromBackend();
     }
 
+    async function handleRestoreFromBackup() {
+      if (disposed || !invokeAction) return false;
+      const reqEpoch = scopeEpoch;
+      const res = await callBackend({ action: 'restore_from_backup' });
+      if (disposed || reqEpoch !== scopeEpoch) return false;
+      if (res.ok && res.state) {
+        backendDegradedReadOnly = false;
+        loadedOnce = true;
+        if (Array.isArray(res.projects)) projects = res.projects;
+        mergeServerStatePreservingInFlight(res.state, { forceApplyServerState: true });
+        writeLocalMirror();
+        render({ force: true });
+        showNotice(copy().restoredBackupToast, 3000);
+        return true;
+      }
+      showNotice(formatCopy(copy().loadFailed, { err: res.error || res.code || 'unknown' }), { alert: true });
+      return false;
+    }
+
     async function loadFromBackend() {
-      if (disposed || loadInFlight || !invokeAction) {
+      if (disposed || !enabled || loadInFlight || !invokeAction) {
         if (refreshSpinActive) scheduleRefreshSpinCheck();
         return;
       }
@@ -2191,11 +2274,12 @@
       const reqEpoch = scopeEpoch;
       const res = await callBackend({ action: 'load' });
       loadInFlight = false;
-      if (disposed || reqEpoch !== scopeEpoch) {
+      if (disposed || !enabled || reqEpoch !== scopeEpoch) {
         if (refreshSpinActive) stopRefreshSpinNow();
         return;
       }
       if (res.ok) {
+        backendDegradedReadOnly = false;
         loadedOnce = true;
         if (Array.isArray(res.projects)) projects = res.projects;
         const mirror = readLocalMirror();
@@ -2209,29 +2293,53 @@
           });
           writeLocalMirror();
         }
-        render();
-      } else if (!loadedOnce) {
-        const mirror = readLocalMirror();
-        if (mirror) {
-          folderState = {
-            ...folderState,
-            hideFiledFromNativeList: mirror.hideFiledFromNativeList === true,
-            hideEmptyProjects: mirror.hideEmptyProjects === true,
-            shareAcrossAccounts: mirror.shareAcrossAccounts !== false,
-            sessionFolderOverrides: (mirror.sessionFolderOverrides && typeof mirror.sessionFolderOverrides === 'object')
-              ? { ...mirror.sessionFolderOverrides }
-              : {}
-          };
-          render();
+        render({ force: true });
+      } else {
+        backendDegradedReadOnly = true;
+        if (!loadedOnce) {
+          const mirror = readLocalMirror();
+          if (mirror) {
+            const safeCustomFolders = Array.isArray(mirror.customFolders)
+              ? mirror.customFolders.filter((f) => f && typeof f.id === 'string' && f.id && typeof f.name === 'string' && f.name)
+              : [];
+            folderState = {
+              ...folderState,
+              sectionCollapsed: mirror.sectionCollapsed === true,
+              hideFiledFromNativeList: mirror.hideFiledUserConfigured === true ? mirror.hideFiledFromNativeList === true : false,
+              hideEmptyProjects: mirror.hideEmptyProjects === true,
+              shareAcrossAccounts: mirror.shareAcrossAccounts !== false,
+              collapsedById: (mirror.collapsedById && typeof mirror.collapsedById === 'object')
+                ? { ...mirror.collapsedById }
+                : folderState.collapsedById,
+              pinnedFolderIds: Array.isArray(mirror.pinnedFolderIds) ? [...mirror.pinnedFolderIds] : [],
+              customFolders: safeCustomFolders,
+              sessionFolderOverrides: (mirror.sessionFolderOverrides && typeof mirror.sessionFolderOverrides === 'object')
+                ? { ...mirror.sessionFolderOverrides }
+                : {}
+            };
+            render({ force: true });
+          }
+          showNotice(
+            formatCopy(copy().loadFailed, { err: res.error || res.code || 'unknown' }),
+            res.backupAvailable === true
+              ? { ttlMs: 12000, alert: true, undoLabel: copy().restoreBackupBtn, onUndo: () => handleRestoreFromBackup() }
+              : { alert: true }
+          );
         }
-        showNotice(formatCopy(copy().loadFailed, { err: res.error || res.code || 'unknown' }), { alert: true });
       }
       if (refreshSpinActive) {
         scheduleRefreshSpinCheck();
       }
     }
 
+    function guardWritableOrNotice() {
+      if (!backendDegradedReadOnly) return true;
+      showNotice(copy().readOnlyDegradedNotice, { ttlMs: 5000, alert: true });
+      return false;
+    }
+
     async function savePartialState(patch, opts = {}) {
+      if (!guardWritableOrNotice()) return;
       const skipRender = opts && opts.skipRender === true;
       const isScopeModeToggle = Object.hasOwn(patch, 'shareAcrossAccounts');
       const reqEpoch = scopeEpoch;
@@ -2356,6 +2464,7 @@
     }
 
     async function assignSessionToFolder(sessionId, targetId, targetName = '', opts = {}) {
+      if (!guardWritableOrNotice()) return false;
       const sid = String(sessionId || '').trim();
       const tid = String(targetId || '').trim();
       if (!sid || !tid) return false;
@@ -2446,6 +2555,7 @@
     }
 
     async function unassignSession(sessionId, opts = {}) {
+      if (!guardWritableOrNotice()) return false;
       const announce = typeof opts === 'boolean' ? opts : opts.announce === true;
       const skipUndo = typeof opts === 'object' && opts.skipUndo === true;
       const sid = String(sessionId || '').trim();
@@ -2516,6 +2626,56 @@
       writeLocalMirror();
       render();
       showNotice(formatCopy(copy().saveFailed, { err: res.error || res.code || 'error' }), { ttlMs: 4500, alert: true });
+      return false;
+    }
+
+    async function purgeDeletedSessionOverrides(rawIds) {
+      const list = Array.isArray(rawIds) ? rawIds : [rawIds];
+      const targetIds = [];
+      const seen = new Set();
+      for (const raw of list) {
+        const sid = String(raw || '').trim();
+        if (!sid || seen.has(sid)) continue;
+        seen.add(sid);
+        if (
+          Object.hasOwn(folderState.sessionFolderOverrides, sid)
+          || Object.hasOwn(confirmedOverrides, sid)
+          || inFlightSessionMutations.has(sid)
+        ) {
+          targetIds.push(sid);
+        }
+      }
+      if (targetIds.length === 0) return true;
+      const nextOverrides = { ...folderState.sessionFolderOverrides };
+      for (const sid of targetIds) {
+        delete nextOverrides[sid];
+        delete confirmedOverrides[sid];
+        inFlightSessionMutations.delete(sid);
+      }
+      folderState.sessionFolderOverrides = nextOverrides;
+      writeLocalMirror();
+      if (backendDegradedReadOnly || !invokeAction) return true;
+      const reqEpoch = scopeEpoch;
+      const res = await callBackend({ action: 'prune_sessions', sessionIds: targetIds });
+      if (disposed || reqEpoch !== scopeEpoch) return false;
+      if (res.ok && res.state) {
+        mergeServerStatePreservingInFlight(res.state, { preserveLocalPrefs: true });
+        writeLocalMirror();
+        render({ force: true });
+        return true;
+      }
+      if (res.code === 'ERR_UNSUPPORTED_FOLDER_ACTION') {
+        for (const sid of targetIds) {
+          const singleRes = await callBackend({ action: 'unassign_session', cascadeId: sid });
+          if (disposed || reqEpoch !== scopeEpoch) return false;
+          if (singleRes.ok && singleRes.state) {
+            mergeServerStatePreservingInFlight(singleRes.state, { preserveLocalPrefs: true, clearedSid: sid });
+          }
+        }
+        writeLocalMirror();
+        render({ force: true });
+        return true;
+      }
       return false;
     }
 
@@ -2766,11 +2926,14 @@
         const res = await runHostConversationAction('delete', session, rowEl);
         if (res && res.ok) {
           closeDialog(false);
-          if (Object.hasOwn(folderState.sessionFolderOverrides, session.id)) {
-            await unassignSession(session.id, { announce: false, skipUndo: true });
-          }
+          await purgeDeletedSessionOverrides([session.id]);
+          try {
+            win?.dispatchEvent?.(new CustomEvent('ag-sidebar-batch-mutated', {
+              detail: { action: 'delete', mode: 'permanent', sessionIds: [session.id], source: 'sidebar-folders' }
+            }));
+          } catch { }
           showNotice(formatCopy(t.deletedToast, { title: session.title }), 3000);
-          render();
+          render({ force: true });
         } else {
           delBtn.disabled = false;
           delBtn.removeAttribute('aria-busy');
@@ -3069,6 +3232,7 @@
       });
 
       const submit = async () => {
+        if (!guardWritableOrNotice()) return;
         const trimmed = nameInput.value.trim();
         if (!trimmed) {
           nameInput.focus();
@@ -3154,6 +3318,7 @@
       delBtn.className = 'ag-sf-btn is-danger';
       delBtn.textContent = t.deleteConfirmBtn;
       delBtn.addEventListener('click', async () => {
+        if (!guardWritableOrNotice()) return;
         delBtn.disabled = true;
         delBtn.setAttribute('aria-busy', 'true');
         const snapshotFolder = { name: folder.name, parentProjectId: folder.parentProjectId || '', color: folder.color || 'default' };
@@ -3546,78 +3711,20 @@
       return false;
     }
 
-    function findOuterSidebarScroller(listEl) {
-      if (!listEl || !win?.getComputedStyle) return null;
-      let cur = listEl.parentElement;
-      for (let i = 0; i < 8 && cur && cur !== doc?.body; i++, cur = cur.parentElement) {
-        const cs = win.getComputedStyle(cur);
-        if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollHeight > cur.clientHeight + 1) {
-          return cur;
-        }
-      }
-      return null;
+    function bindActiveDragListeners() {
+      if (dragListenersBound || !win) return;
+      dragListenersBound = true;
+      win.addEventListener?.('pointermove', onWinPointerMove, true);
+      win.addEventListener?.('pointerup', onWinPointerUp, true);
+      win.addEventListener?.('pointercancel', onWindowBlurOrHidden, true);
     }
 
-    function onSidebarWheel(ev) {
-      if (disposed || !enabled || !doc || !ev || ev.ctrlKey) return;
-      if (Math.abs(ev.deltaX || 0) > Math.abs(ev.deltaY || 0)) return;
-      const target = ev.target;
-      if (!target || typeof target.closest !== 'function') return;
-
-      let dy = Number(ev.deltaY || 0);
-      if (!dy) return;
-      const inFolders = Boolean(rootEl && rootEl.contains(target));
-      const inTree = (!folderState.sectionCollapsed && rootEl) ? target.closest('.ag-sf-tree') : null;
-      if (inTree || inFolders) {
-        if (inTree) {
-          const treeMax = Math.max(0, inTree.scrollHeight - inTree.clientHeight);
-          if (treeMax > 1) {
-            if (dy < 0 && inTree.scrollTop > 0) return;
-            if (dy > 0 && inTree.scrollTop < treeMax - 1) return;
-          }
-          ev.preventDefault();
-        }
-        return;
-      }
-
-      const listEl = doc.querySelector?.(SIDEBAR_LIST_SELECTOR);
-      if (!listEl) return;
-      const outer = findOuterSidebarScroller(listEl);
-      if (!outer || !outer.contains(target)) return;
-
-      if (ev.deltaMode === 1) dy *= 16;
-      else if (ev.deltaMode === 2) dy *= (outer.clientHeight || 360);
-
-      const inList = listEl.contains(target);
-      const outerMax = Math.max(0, outer.scrollHeight - outer.clientHeight);
-      const listMax = Math.max(0, listEl.scrollHeight - listEl.clientHeight);
-
-      if (dy < 0) {
-        if (inList && listEl.scrollTop > 0) {
-          if (listEl.scrollTop + dy < 0 && outer.scrollTop > 0) {
-            const overflow = listEl.scrollTop + dy;
-            ev.preventDefault();
-            listEl.scrollTop = 0;
-            outer.scrollTop = Math.max(0, outer.scrollTop + overflow);
-          }
-          return;
-        }
-        if (outer.scrollTop > 0) {
-          ev.preventDefault();
-          outer.scrollTop = Math.max(0, outer.scrollTop + dy);
-        }
-      } else {
-        if (outer.scrollTop < outerMax - 1) {
-          const remain = outerMax - outer.scrollTop;
-          ev.preventDefault();
-          if (dy <= remain) {
-            outer.scrollTop += dy;
-          } else {
-            outer.scrollTop = outerMax;
-            if (listMax > 0) listEl.scrollTop = Math.min(listMax, listEl.scrollTop + (dy - remain));
-          }
-        }
-      }
+    function unbindActiveDragListeners() {
+      if (!dragListenersBound || !win) return;
+      dragListenersBound = false;
+      win.removeEventListener?.('pointermove', onWinPointerMove, true);
+      win.removeEventListener?.('pointerup', onWinPointerUp, true);
+      win.removeEventListener?.('pointercancel', onWindowBlurOrHidden, true);
     }
 
     function maybeStartEdgeScroll(clientX, clientY) {
@@ -3648,6 +3755,7 @@
     }
 
     function cleanupPointerDragVisuals({ restoreAutoExpanded = false } = {}) {
+      unbindActiveDragListeners();
       clearHoverExpandTimer();
       stopEdgeScroll();
       clearFolderDropClasses();
@@ -3766,6 +3874,7 @@
         autoExpandedIds: new Set(),
         autoExpandedPrevMap: new Map()
       };
+      bindActiveDragListeners();
     }
 
     function onWinPointerMove(ev) {
@@ -3860,6 +3969,7 @@
       if (ev.pointerId !== dragState.pointerId) return;
       const state = dragState;
       if (!state.active) {
+        unbindActiveDragListeners();
         dragState = null;
         return;
       }
@@ -3957,6 +4067,11 @@
     function applyFolderWrapCollapsedDom(wrap, isCollapsed) {
       if (!wrap) return false;
       const collapsed = Boolean(isCollapsed);
+      if (!collapsed && typeof wrap.__agSfHydrateChildren === 'function') {
+        const hydrate = wrap.__agSfHydrateChildren;
+        wrap.__agSfHydrateChildren = null;
+        try { hydrate(); } catch { }
+      }
       if (wrap.__agSfFolderMeta) {
         wrap.__agSfFolderMeta.collapsed = collapsed;
       }
@@ -4001,6 +4116,11 @@
           if (chev) chev.classList.toggle('is-open', !nextCollapsed);
         }
         const sectionDrawer = rootEl.querySelector('.ag-sf-section-drawer');
+        if (!nextCollapsed && sectionDrawer && typeof sectionDrawer.__agSfHydrateSection === 'function') {
+          const hydrateSec = sectionDrawer.__agSfHydrateSection;
+          sectionDrawer.__agSfHydrateSection = null;
+          try { hydrateSec(); } catch { }
+        }
         if (nextCollapsed && sectionDrawer && doc?.activeElement && sectionDrawer.contains?.(doc.activeElement)) {
           try { toggleBtn?.focus?.(); } catch { }
         }
@@ -4017,7 +4137,7 @@
       drawer.className = 'ag-sf-folder-drawer';
       const inner = doc.createElement('div');
       inner.className = 'ag-sf-folder-drawer-inner';
-      inner.appendChild(childrenEl);
+      if (childrenEl) inner.appendChild(childrenEl);
       drawer.appendChild(inner);
       applyDrawerCollapsedDom(drawer, collapsed);
       return drawer;
@@ -4137,19 +4257,33 @@
       row.appendChild(actions);
       wrap.appendChild(row);
 
-      const children = doc.createElement('div');
-      children.className = 'ag-sf-children';
-      if (node.items.length === 0) {
-        const empty = doc.createElement('div');
-        empty.className = 'ag-sf-empty';
-        empty.textContent = t.emptyFolder;
-        children.appendChild(empty);
-      } else {
-        for (const s of node.items) {
-          children.appendChild(renderConversationRow(s, currentSid, node.id));
+      const buildChildren = () => {
+        const children = doc.createElement('div');
+        children.className = 'ag-sf-children';
+        if (node.items.length === 0) {
+          const empty = doc.createElement('div');
+          empty.className = 'ag-sf-empty';
+          empty.textContent = t.emptyFolder;
+          children.appendChild(empty);
+        } else {
+          for (const s of node.items) {
+            children.appendChild(renderConversationRow(s, currentSid, node.id));
+          }
         }
+        return children;
+      };
+      if (collapsed) {
+        const drawer = buildFolderDrawerElement(null, true);
+        const inner = drawer.firstElementChild;
+        wrap.__agSfHydrateChildren = () => {
+          if (inner && inner.childElementCount === 0) {
+            inner.appendChild(buildChildren());
+          }
+        };
+        wrap.appendChild(drawer);
+      } else {
+        wrap.appendChild(buildFolderDrawerElement(buildChildren(), false));
       }
-      wrap.appendChild(buildFolderDrawerElement(children, collapsed));
       return wrap;
     }
 
@@ -4267,23 +4401,37 @@
       row.appendChild(actions);
       wrap.appendChild(row);
 
-      const children = doc.createElement('div');
-      children.className = 'ag-sf-children';
-      for (const sf of proj.subfolders) {
-        children.appendChild(renderVirtualFolderNode(sf, currentSid));
-      }
-      const items = proj.directItems;
-      if (items.length === 0 && proj.subfolders.length === 0) {
-        const empty = doc.createElement('div');
-        empty.className = 'ag-sf-empty';
-        empty.textContent = t.emptyFolder;
-        children.appendChild(empty);
-      } else {
-        for (const s of items) {
-          children.appendChild(renderConversationRow(s, currentSid, proj.id));
+      const buildChildren = () => {
+        const children = doc.createElement('div');
+        children.className = 'ag-sf-children';
+        for (const sf of proj.subfolders) {
+          children.appendChild(renderVirtualFolderNode(sf, currentSid));
         }
+        const items = proj.directItems;
+        if (items.length === 0 && proj.subfolders.length === 0) {
+          const empty = doc.createElement('div');
+          empty.className = 'ag-sf-empty';
+          empty.textContent = t.emptyFolder;
+          children.appendChild(empty);
+        } else {
+          for (const s of items) {
+            children.appendChild(renderConversationRow(s, currentSid, proj.id));
+          }
+        }
+        return children;
+      };
+      if (collapsed) {
+        const drawer = buildFolderDrawerElement(null, true);
+        const inner = drawer.firstElementChild;
+        wrap.__agSfHydrateChildren = () => {
+          if (inner && inner.childElementCount === 0) {
+            inner.appendChild(buildChildren());
+          }
+        };
+        wrap.appendChild(drawer);
+      } else {
+        wrap.appendChild(buildFolderDrawerElement(buildChildren(), false));
       }
-      wrap.appendChild(buildFolderDrawerElement(children, collapsed));
       return wrap;
     }
 
@@ -4306,15 +4454,51 @@
       return true;
     }
 
+    function isNativePinnedRow(row, cid, liveSummaries) {
+      if (!row) return false;
+      if (row.getAttribute?.('data-pinned') === 'true') return true;
+      if (row.closest?.('[data-testid="sidebar-pinned-section"], [data-testid="pinned-conversations-section"], [data-section-id="pinned"]')) {
+        return true;
+      }
+      const rec = (liveSummaries && cid) ? liveSummaries[cid] : null;
+      if (rec?.annotations?.pinned === true || rec?.pinned === true || rec?.isPinned === true) {
+        return true;
+      }
+      const idxWrap = row.closest?.('[data-index]');
+      const listEl = idxWrap ? row.closest?.(SIDEBAR_LIST_SELECTOR) : null;
+      if (idxWrap && listEl) {
+        const rowIdx = Number.parseInt(String(idxWrap.getAttribute?.('data-index') ?? ''), 10);
+        const pinnedHdr = listEl.querySelector?.('[data-testid="pinned-section-header"], [data-testid="section-header"][data-section-id="pinned"], [data-testid="section-header"][data-title="Pinned"]');
+        const pinnedWrap = pinnedHdr?.closest?.('[data-index]');
+        const pinnedIdx = pinnedWrap ? Number.parseInt(String(pinnedWrap.getAttribute?.('data-index') ?? ''), 10) : NaN;
+        if (Number.isInteger(rowIdx) && Number.isInteger(pinnedIdx) && rowIdx > pinnedIdx) {
+          const mainHdr = listEl.querySelector?.('[data-testid="main-section-header"], [data-testid="section-header"][data-section-id="main-section-header"], [data-testid="section-header"][data-title="Projects"], [data-testid="spacer-section-pinned"]');
+          const mainWrap = mainHdr?.closest?.('[data-index]');
+          const mainIdx = mainWrap ? Number.parseInt(String(mainWrap.getAttribute?.('data-index') ?? ''), 10) : NaN;
+          if (Number.isInteger(mainIdx) && rowIdx < mainIdx) return true;
+        }
+      }
+      return false;
+    }
+
     function syncNativeRowsVisibility(filedSessionIds) {
       if (!doc) return;
+      const shouldHide = enabled
+        && folderState.sectionCollapsed !== true
+        && folderState.hideFiledFromNativeList === true
+        && !isBatchModeActive();
+      if (!shouldHide) {
+        clearAllNativeHiddenMarks();
+        return;
+      }
       const statusMod = g?.AGSidebarStatus || win?.AGSidebarStatus || null;
-      const shouldHide = enabled && folderState.sectionCollapsed !== true && folderState.hideFiledFromNativeList === true;
+      const liveSummaries = readLiveSummaries();
       const rows = doc.querySelectorAll?.(NATIVE_ROW_SELECTOR) || [];
       for (const row of rows) {
         if (!row) continue;
         const cid = resolveNativeRowSessionId(row, statusMod?.extractRowSessionId);
-        const isFiled = Boolean(shouldHide && cid && filedSessionIds && filedSessionIds.has(cid));
+        const isPinnedNative = isNativePinnedRow(row, cid, liveSummaries);
+        const isFiled = Boolean(!isPinnedNative && cid && filedSessionIds && filedSessionIds.has(cid));
         if (isFiled) {
           if (row.getAttribute(FILED_NATIVE_ATTR) !== 'true') {
             row.setAttribute(FILED_NATIVE_ATTR, 'true');
@@ -4330,6 +4514,29 @@
       doc.querySelectorAll?.(`${NATIVE_ROW_SELECTOR}[${FILED_NATIVE_ATTR}="true"]`)?.forEach?.((r) => {
         r.removeAttribute(FILED_NATIVE_ATTR);
       });
+    }
+
+    function buildFoldersRenderSignature(grouped, currentSid, themeStr, langStr) {
+      const vfSig = grouped.topVirtualFolders.map((vf) => (
+        `${vf.id}:${vf.name}:${vf.color}:${vf.pinned ? 1 : 0}:${folderState.collapsedById[vf.id] === true ? 1 : 0}:${vf.items.map((s) => `${s.id}:${s.title}:${s.isRunning ? 1 : 0}:${s.pinned ? 1 : 0}`).join(',')}`
+      )).join(';');
+      const pfSig = grouped.projectFolders.filter((p) => !p.isOutsideOfProject).map((pf) => (
+        `${pf.id}:${pf.name}:${pf.pinned ? 1 : 0}:${isProjectFolderCollapsed(pf, currentSid) ? 1 : 0}:${pf.totalCount}:${pf.subfolders.map((sf) => `${sf.id}:${sf.name}:${sf.items.length}`).join('.')}:${pf.directItems.map((s) => `${s.id}:${s.title}:${s.isRunning ? 1 : 0}:${s.pinned ? 1 : 0}`).join(',')}`
+      )).join(';');
+      return [
+        themeStr,
+        langStr,
+        currentSid,
+        creatingFolderKey,
+        noticeObj ? noticeObj.text : '',
+        folderState.sectionCollapsed ? 1 : 0,
+        folderState.hideEmptyProjects ? 1 : 0,
+        folderState.hideFiledFromNativeList ? 1 : 0,
+        folderState.shareAcrossAccounts !== false ? 1 : 0,
+        dragState?.active ? 1 : 0,
+        vfSig,
+        pfSig
+      ].join('|');
     }
 
     function render(renderOpts = {}) {
@@ -4349,23 +4556,42 @@
       }
       if (!ensureMountedPosition()) return;
       syncReduxSubscription();
+      ensureScrollDeferralBinding();
 
-      const prevTreeScroll = rootEl.querySelector('.ag-sf-tree')?.scrollTop || 0;
+      const themeStr = String(getTheme() || 'dark');
+      const langStr = String(getLang() || 'zh-CN');
       const t = copy();
-      rootEl.setAttribute('data-theme', String(getTheme() || 'dark'));
-      rootEl.setAttribute('aria-label', t.heading);
-
+      const liveSummaries = readLiveSummaries();
+      lastReduxSummariesRef = liveSummaries;
       const grouped = groupConversationsForFolders({
-        summaries: readLiveSummaries(),
+        summaries: liveSummaries,
         projects,
         folderState,
         archivedIds: getArchivedSessionIds(),
         quarantinedIds: getQuarantinedSessionIds(),
         fallbackTitle: t.untitled
       });
+      lastGroupedSnapshot = grouped;
       lastFiledSessionIds = grouped.filedSessionIds;
       syncNativeRowsVisibility(grouped.filedSessionIds);
       const currentSid = String(getCurrentSessionId() || '').trim();
+      lastRenderedCurrentSid = currentSid;
+
+      const nextRenderSig = buildFoldersRenderSignature(grouped, currentSid, themeStr, langStr);
+      if (
+        renderOpts.force !== true
+        && nextRenderSig === lastFullRenderSig
+        && rootEl
+        && rootEl.isConnected
+        && rootEl.childElementCount > 0
+      ) {
+        return;
+      }
+      lastFullRenderSig = nextRenderSig;
+
+      const prevTreeScroll = rootEl.querySelector('.ag-sf-tree')?.scrollTop || 0;
+      rootEl.setAttribute('data-theme', themeStr);
+      rootEl.setAttribute('aria-label', t.heading);
 
       rootEl.innerHTML = '';
 
@@ -4456,32 +4682,52 @@
       tree.className = 'ag-sf-tree';
       tree.setAttribute('data-native-scrollbar', 'true');
 
-      for (const vf of grouped.topVirtualFolders) {
-        tree.appendChild(renderVirtualFolderNode(vf, currentSid));
-      }
-      for (const pf of grouped.projectFolders) {
-        if (pf.isOutsideOfProject) continue;
-        if (folderState.hideEmptyProjects && pf.totalCount === 0 && !pf.pinned) continue;
-        tree.appendChild(renderProjectFolderNode(pf, currentSid));
+      const populateTreeNodes = () => {
+        const snap = lastGroupedSnapshot || grouped;
+        for (const vf of snap.topVirtualFolders) {
+          tree.appendChild(renderVirtualFolderNode(vf, currentSid));
+        }
+        for (const pf of snap.projectFolders) {
+          if (pf.isOutsideOfProject) continue;
+          if (folderState.hideEmptyProjects && pf.totalCount === 0 && !pf.pinned) continue;
+          tree.appendChild(renderProjectFolderNode(pf, currentSid));
+        }
+      };
+
+      if (folderState.sectionCollapsed === true) {
+        sectionDrawer.__agSfHydrateSection = () => {
+          if (tree.childElementCount === 0) {
+            populateTreeNodes();
+          }
+        };
+      } else {
+        populateTreeNodes();
       }
 
       sectionDrawerInner.appendChild(tree);
       sectionDrawer.appendChild(sectionDrawerInner);
       applyDrawerCollapsedDom(sectionDrawer, folderState.sectionCollapsed === true);
       rootEl.appendChild(sectionDrawer);
-      if (prevTreeScroll > 0) tree.scrollTop = prevTreeScroll;
+      if (prevTreeScroll > 0 && !folderState.sectionCollapsed) tree.scrollTop = prevTreeScroll;
     }
 
     function onRehomeOrMutatedEvent(ev) {
+      if (disposed || !enabled) return;
       const detail = ev?.detail || {};
       const act = String(detail.action || '').trim().toLowerCase();
-      if (act === 'delete' && detail.mode === 'permanent' && Array.isArray(detail.sessionIds)) {
-        for (const delId of detail.sessionIds) {
-          const sid = String(delId || '').trim();
-          if (sid && Object.hasOwn(folderState.sessionFolderOverrides, sid)) {
-            void unassignSession(sid, { announce: false, skipUndo: true });
-          }
+      if (
+        (act === 'delete' && detail.mode === 'permanent')
+        || act === 'empty_vault'
+        || act === 'emptyvault'
+      ) {
+        if (Array.isArray(detail.sessionIds) && detail.sessionIds.length > 0) {
+          void purgeDeletedSessionOverrides(detail.sessionIds);
         }
+        scheduleRender(120);
+        return;
+      }
+      if (act === 'rehome_undo' && detail.newSessionId) {
+        void purgeDeletedSessionOverrides([detail.newSessionId]);
         scheduleRender(120);
         return;
       }
@@ -4494,16 +4740,22 @@
           if (id) oldCandidates.push(String(id).trim());
         }
       }
-      if (newId && oldCandidates.length > 0) {
+      if (newId && oldCandidates.length > 0 && !backendDegradedReadOnly) {
         const reqEpoch = scopeEpoch;
         for (const oldId of oldCandidates) {
           if (!oldId || oldId === newId) continue;
-          callBackend({ action: 'remap_session', oldSessionId: oldId, newSessionId: newId, keepOld: true }).then((res) => {
-            if (disposed || reqEpoch !== scopeEpoch) return;
+          callBackend({
+            action: 'remap_session',
+            oldSessionId: oldId,
+            newSessionId: newId,
+            keepOld: true,
+            virtualOnly: true
+          }).then((res) => {
+            if (disposed || !enabled || reqEpoch !== scopeEpoch) return;
             if (res.ok && res.state) {
               mergeServerStatePreservingInFlight(res.state, { preserveLocalPrefs: true });
               writeLocalMirror();
-              render();
+              render({ force: true });
             }
           });
         }
@@ -4514,6 +4766,132 @@
 
     function onWindowBlurOrHidden() {
       if (dragState) cancelPointerDrag();
+    }
+
+    function onNativeListScrollSettled() {
+      if (scrollIdleTimer) {
+        clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = null;
+      }
+      isNativeListScrolling = false;
+      if (deferredRenderAfterScroll && !disposed && enabled && !editingSessionId && !dragState?.active) {
+        deferredRenderAfterScroll = false;
+        scheduleRender(16);
+      }
+    }
+
+    function onNativeListScroll() {
+      if (disposed || !enabled) return;
+      isNativeListScrolling = true;
+      if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = setTimeout(onNativeListScrollSettled, 140);
+    }
+
+    function detachScrollDeferralBinding() {
+      if (scrollIdleTimer) {
+        clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = null;
+      }
+      isNativeListScrolling = false;
+      deferredRenderAfterScroll = false;
+      if (scrollElBound) {
+        try { scrollElBound.removeEventListener?.('scroll', onNativeListScroll); } catch { }
+        try { scrollElBound.removeEventListener?.('scrollend', onNativeListScrollSettled); } catch { }
+        scrollElBound = null;
+      }
+    }
+
+    function ensureScrollDeferralBinding() {
+      if (disposed || !enabled || !doc) return;
+      const listEl = doc.querySelector?.(SIDEBAR_LIST_SELECTOR) || null;
+      if (listEl === scrollElBound) return;
+      detachScrollDeferralBinding();
+      if (listEl && typeof listEl.addEventListener === 'function') {
+        scrollElBound = listEl;
+        try { listEl.addEventListener('scroll', onNativeListScroll, { passive: true }); } catch { }
+        try { listEl.addEventListener('scrollend', onNativeListScrollSettled, { passive: true }); } catch { }
+      }
+    }
+
+    function handleObservedMutations(mutations) {
+      if (disposed || !enabled) return;
+      if (!rootEl || !rootEl.isConnected) {
+        scheduleRender(120);
+        return;
+      }
+      const needRowVisibilitySync = folderState.sectionCollapsed !== true
+        && folderState.hideFiledFromNativeList === true
+        && lastFiledSessionIds.size > 0;
+      if (!needRowVisibilitySync) return;
+      const isInChat = g?.AGSidebarRecent?.isInsideChatStreamSubtree;
+      for (const m of mutations) {
+        if (m.type === 'childList' && m.addedNodes && m.addedNodes.length > 0) {
+          if (rootEl.contains(m.target)) continue;
+          if (typeof isInChat === 'function' && isInChat(m.target)) continue;
+          scheduleVisibilitySync();
+          break;
+        }
+      }
+    }
+
+    function attachRuntimeBindings() {
+      if (runtimeBound || disposed || !doc) return;
+      runtimeBound = true;
+      doc.addEventListener?.('keydown', onDocKeydown, true);
+      doc.addEventListener?.('pointerdown', onDocPointerDownMenuClose, true);
+      doc.addEventListener?.('pointerdown', onDocPointerDown, true);
+      doc.addEventListener?.('click', onDocClickCapture, true);
+      win?.addEventListener?.('blur', onWindowBlurOrHidden);
+      doc.addEventListener?.('visibilitychange', onWindowBlurOrHidden);
+      win?.addEventListener?.('ag-host-theme-palette-change', onThemePaletteChange);
+      win?.addEventListener?.('ag-session-rehomed', onRehomeOrMutatedEvent);
+      win?.addEventListener?.('ag-sidebar-batch-mutated', onRehomeOrMutatedEvent);
+      ensureScrollDeferralBinding();
+
+      const sharedBus = (doc.defaultView || win)?.__AGHostDomMutationBus;
+      if (sharedBus && sharedBus.doc === doc && sharedBus.sidebarDomBus && typeof sharedBus.sidebarDomBus.subscribe === 'function') {
+        mountBusUnsub = sharedBus.sidebarDomBus.subscribe(handleObservedMutations);
+      } else if (typeof MutationObserver === 'function') {
+        const scopeRoot = doc.querySelector?.('[data-testid="left-sidebar"]')
+          || doc.querySelector?.(SIDEBAR_LIST_SELECTOR)?.parentElement
+          || doc.body;
+        if (scopeRoot) {
+          mountObserver = new MutationObserver(handleObservedMutations);
+          mountObserver.observe(scopeRoot, { childList: true, subtree: true });
+        }
+      }
+    }
+
+    function detachRuntimeBindings() {
+      if (!runtimeBound) return;
+      runtimeBound = false;
+      unbindActiveDragListeners();
+      detachScrollDeferralBinding();
+      if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
+      if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
+      if (visibilitySyncRaf) {
+        try {
+          if (typeof win?.cancelAnimationFrame === 'function') win.cancelAnimationFrame(visibilitySyncRaf);
+          else clearTimeout(visibilitySyncRaf);
+        } catch { }
+        visibilitySyncRaf = null;
+      }
+      if (mountBusUnsub) { try { mountBusUnsub(); } catch { } mountBusUnsub = null; }
+      if (mountObserver) { try { mountObserver.disconnect(); } catch { } mountObserver = null; }
+      if (reduxUnsub) { try { reduxUnsub(); } catch { } reduxUnsub = null; }
+      boundStore = null;
+      lastReduxSummariesRef = null;
+      lastFullRenderSig = '';
+
+      doc?.removeEventListener?.('keydown', onDocKeydown, true);
+      doc?.removeEventListener?.('pointerdown', onDocPointerDownMenuClose, true);
+      doc?.removeEventListener?.('pointerdown', onDocPointerDown, true);
+      doc?.removeEventListener?.('click', onDocClickCapture, true);
+      win?.removeEventListener?.('blur', onWindowBlurOrHidden);
+      doc?.removeEventListener?.('visibilitychange', onWindowBlurOrHidden);
+      win?.removeEventListener?.('ag-host-theme-palette-change', onThemePaletteChange);
+      win?.removeEventListener?.('ag-session-rehomed', onRehomeOrMutatedEvent);
+      win?.removeEventListener?.('ag-sidebar-batch-mutated', onRehomeOrMutatedEvent);
     }
 
     function mount() {
@@ -4527,45 +4905,17 @@
         r.removeAttribute('data-ag-sf-drag-bound');
       });
 
-      doc.addEventListener?.('keydown', onDocKeydown, true);
-      doc.addEventListener?.('pointerdown', onDocPointerDownMenuClose, true);
-      doc.addEventListener?.('pointerdown', onDocPointerDown, true);
-      doc.addEventListener?.('click', onDocClickCapture, true);
-      doc.addEventListener?.('wheel', onSidebarWheel, { passive: false });
-      win?.addEventListener?.('pointermove', onWinPointerMove, true);
-      win?.addEventListener?.('pointerup', onWinPointerUp, true);
-      win?.addEventListener?.('pointercancel', onWindowBlurOrHidden, true);
-      win?.addEventListener?.('blur', onWindowBlurOrHidden);
-      doc.addEventListener?.('visibilitychange', onWindowBlurOrHidden);
-      win?.addEventListener?.('ag-host-theme-palette-change', onThemePaletteChange);
-      win?.addEventListener?.('ag-session-rehomed', onRehomeOrMutatedEvent);
-      win?.addEventListener?.('ag-sidebar-batch-mutated', onRehomeOrMutatedEvent);
-
-      if (typeof MutationObserver === 'function' && doc.body) {
-        mountObserver = new MutationObserver((mutations) => {
-          if (disposed || !enabled) return;
-          if (!rootEl || !rootEl.isConnected) {
-            scheduleRender(120);
-            return;
-          }
-          for (const m of mutations) {
-            if (m.type === 'childList' && m.addedNodes && m.addedNodes.length > 0) {
-              if (rootEl.contains(m.target)) continue;
-              scheduleVisibilitySync();
-              break;
-            }
-          }
-        });
-        mountObserver.observe(doc.body, { childList: true, subtree: true });
-      }
       if (enabled) {
-        render();
+        attachRuntimeBindings();
+        render({ force: true });
         void loadFromBackend();
       }
     }
 
     function setEnabled(next) {
-      enabled = Boolean(next);
+      const nextBool = Boolean(next);
+      if (nextBool === enabled) return;
+      enabled = nextBool;
       if (!enabled) {
         stopRefreshSpinNow();
         cancelPointerDrag();
@@ -4574,12 +4924,18 @@
         clearAllNativeHiddenMarks();
         closeMenu(false);
         closeDialog(false);
+        detachRuntimeBindings();
         if (rootEl) {
           try { rootEl.remove(); } catch { }
           rootEl = null;
         }
-      } else if (mounted) {
-        render();
+        if (styleEl) {
+          try { styleEl.remove(); } catch { }
+          styleEl = null;
+        }
+      } else if (mounted && !disposed) {
+        attachRuntimeBindings();
+        render({ force: true });
         if (!loadedOnce) void loadFromBackend();
       }
     }
@@ -4593,33 +4949,7 @@
       editingDraft = '';
       stopRefreshSpinNow();
       cancelPointerDrag();
-      if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
-      if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
-      if (visibilitySyncRaf) {
-        try {
-          if (typeof win?.cancelAnimationFrame === 'function') win.cancelAnimationFrame(visibilitySyncRaf);
-          else clearTimeout(visibilitySyncRaf);
-        } catch { }
-        visibilitySyncRaf = null;
-      }
-      if (mountObserver) { try { mountObserver.disconnect(); } catch { } mountObserver = null; }
-      if (reduxUnsub) { try { reduxUnsub(); } catch { } reduxUnsub = null; }
-      boundStore = null;
-
-      doc?.removeEventListener?.('keydown', onDocKeydown, true);
-      doc?.removeEventListener?.('pointerdown', onDocPointerDownMenuClose, true);
-      doc?.removeEventListener?.('pointerdown', onDocPointerDown, true);
-      doc?.removeEventListener?.('click', onDocClickCapture, true);
-      doc?.removeEventListener?.('wheel', onSidebarWheel, { passive: false });
-      win?.removeEventListener?.('pointermove', onWinPointerMove, true);
-      win?.removeEventListener?.('pointerup', onWinPointerUp, true);
-      win?.removeEventListener?.('pointercancel', onWindowBlurOrHidden, true);
-      win?.removeEventListener?.('blur', onWindowBlurOrHidden);
-      doc?.removeEventListener?.('visibilitychange', onWindowBlurOrHidden);
-      win?.removeEventListener?.('ag-host-theme-palette-change', onThemePaletteChange);
-      win?.removeEventListener?.('ag-session-rehomed', onRehomeOrMutatedEvent);
-      win?.removeEventListener?.('ag-sidebar-batch-mutated', onRehomeOrMutatedEvent);
-
+      detachRuntimeBindings();
       clearAllNativeHiddenMarks();
       closeMenu(false);
       closeDialog(false);

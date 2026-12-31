@@ -9190,5 +9190,7 @@
   "contextMenuHub.rescueSidePanelsImpact2": "NU întrerupe chaturile AI sau subagenții din fundal aflați în rulare; istoricul, ciornele și fișierele spațiului de lucru rămân intacte.",
   "contextMenuHub.rescueSidePanelsApply": "Confirmă resetarea panourilor",
   "cmdPalette.cmd_rescue_hot_restart_ls": "Salvare blocaje: Repornește la cald serverul de limbaj",
-  "cmdPalette.cmd_rescue_reset_side_panels": "Salvare blocaje: Resetează doar memoria panourilor laterale"
+  "cmdPalette.cmd_rescue_reset_side_panels": "Salvare blocaje: Resetează doar memoria panourilor laterale",
+  "settingsExtra.sidebarFoldersEnabledTitle": "Afișează secțiunea „Dosare de proiect” în bara laterală",
+  "settingsExtra.sidebarFoldersEnabledDesc": "Afișează proiectele și dosarele virtuale personalizate sub lista nativă cu glisare și plasare; consum zero de DOM sau ascultători când este oprit (dosarele salvate rămân în siguranță pe disc)"
 }
